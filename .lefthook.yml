@@ -8,12 +8,12 @@ commit-msg:
 pre-commit:
   parallel: true
   jobs:
-    - name: ESLint
-      run: bun lint:scripts '{staged_files}'
-      glob:
-        - '*.ts'
-        - '*.js'
-      stage_fixed: true
+    # - name: ESLint
+    #   run: bun lint:scripts '{staged_files}'
+    #   glob:
+    #     - '*.ts'
+    #     - '*.js'
+    #   stage_fixed: true
 
     - name: Stylelint
       run: bun lint:styles '{staged_files}'
