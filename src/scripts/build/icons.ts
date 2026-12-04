@@ -128,6 +128,9 @@ import {
   // siX,
   type SimpleIcon,
   siWikipedia,
+  siTangled,
+  siGitlab,
+  siCodeberg,
 } from "simple-icons";
 
 // ----------------------------------------------------------------------------
@@ -379,6 +382,8 @@ createMiniIconDefs("links", {
   // "ghost": fa2HTML(faGhost),
   "skull": fa2HTML(faSkull),
   "github": siGithub.svg,
+  "gitlab": siGitlab.svg,
+  "codeberg": siCodeberg.svg,
   // "githubsponsors": siGithubsponsors.svg,
   "itchdotio": siItchdotio.svg,
   "artstation": siArtstation.svg,
@@ -389,6 +394,7 @@ createMiniIconDefs("links", {
   "patreon": siPatreon.svg,
   "kofi": siKofi.svg,
   "liberapay": siLiberapay.svg,
+  "tangled": siTangled.svg,
   "tiktok": siTiktok.svg,
   "youtube": siYoutube.svg,
 });

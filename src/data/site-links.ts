@@ -136,6 +136,32 @@ export default [
     ],
   },
   { // ------------------------------------------------------------------------
+    group: "MIRRORS",
+    desc: "Mirrors, backups, and archives of my projects.",
+    links: [
+      github,
+      // TODO: usernames
+      {
+        name: "Tangled",
+        url: "tangled.org",
+        username: at_nnda_dot_dev,
+        icon: "tangled",
+      },
+      {
+        name: "Codeberg",
+        url: "codeberg.org",
+        username: at_nnda_dot_dev,
+        icon: "codeberg",
+      },
+      {
+        name: "GitLab",
+        url: "gitlab.org",
+        username: at_nnda_dot_dev,
+        icon: "gitlab",
+      },
+    ],
+  },
+  { // ------------------------------------------------------------------------
     group: "SUPPORT",
     desc: "Gimme mone plzzz.",
     icon: "heart",

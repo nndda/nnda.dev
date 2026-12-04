@@ -42,6 +42,8 @@
       "Twitter": #009ef7,
       "VGen": #b8ff26,
       "YouTube": color.mix($text, #FF0000, 20%),
+      "GitLab": #fc6d26,
+      "Codeberg": #2185d0,
     ) {
       &[data-link-name="#{$link_name}"] {
         @include link-style($color);
