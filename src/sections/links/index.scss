@@ -12,13 +12,28 @@
 
   & > .section-inner {
     & > ul {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      gap: 1.5em;
       padding-bottom: 1.5em;
+
+      & > li {
+        &:is(.link-1, .link-2, .link-3, .link-4) {
+          & > ul {
+            min-height: 152px;
+          }
+        }
+      }
+
+      & > li:is(:first-child, :last-child) {
+        grid-column: span 2;
+      }
     }
   }
 }
 
 .links-group {
-  padding-block: .65em;
+  // padding-block: .65em;
 
   & > h2 {
     padding-bottom: .35em;
@@ -27,13 +42,15 @@
     font-size: 1.25em;
     font-weight: 200;
 
-    color: $text-secondary;
+    color: $secondary;
+    // color: $text-secondary;
     letter-spacing: .2ch;
 
-    border-bottom: 2px dashed $border-dark-30;
+    border-bottom: 1px solid $border-dark-60;
   }
 
   & > p {
+    font-size: 1.1em;
     color: $text-secondary;
   }
 
@@ -41,24 +58,23 @@
     display: flex;
     flex-wrap: wrap;
     gap: 1em;
+    place-content: start;
     margin: auto;
   }
 
-  &.link-0 {
-    & > h2 {
-      font-weight: bold;
-      color: $primary;
-      border-bottom: 2px dashed $primary-dark-20;
-    }
-  }
-
-  &.link-4 {
-    margin-top: 1.15em;
+  &.link-0, &.link-5 {
+    padding: 2em;
+    padding-top: 1em;
+    margin-block: 2em;
+    background: $background-dark;
+    border: 1px solid $border-dark-60;
+    // border: 1px solid $primary-dark-30;
+    border-radius: $card-br-radius * 2;
 
     & > h2 {
+      font-size: 1.5em;
       font-weight: bold;
       color: $primary;
-      border-bottom: 2px dashed $primary-dark-20;
 
       & > svg {
         display: inline-block;
@@ -76,7 +92,7 @@
   // Precalc to avoid CLS
   min-height: links.$icon-size + links.$item-gap + $card-padding * 2;
 
-  &.main, &:first-child {
+  &.main {
     flex-basis: calc(50% - 1em);
     background: $background-light;
   }
