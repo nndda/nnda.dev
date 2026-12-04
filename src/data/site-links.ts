@@ -1,88 +1,101 @@
 import type {
   LinkGroup,
   LinkGroupItem,
-} from "../scripts/sections/links";
+} from "/@/sections/links";
 
 const
   // Common usernames
   nnda = "nnda"
 , nndda = "nndda"
-, at_nnda = "@" + nnda
-, at_nnda_dev = at_nnda + "_dev"
+, at_nnda = "@nnda"
+, at_nnda_dev = "@nnda_dev"
+, at_nnda_dot_dev = "@nnda.dev"
+
+, inactive = true
+, main = true
 ;
 
 // duplicates
-const patreon: LinkGroupItem = {
-  name: "Patreon",
-  url: "patreon.com/nnda",
-  icon: "patreon",
-  username: nnda,
-  main: true,
-};
+const
+
+  patreon: LinkGroupItem = {
+    name: "Patreon",
+    url: "patreon.com/nnda",
+    icon: "patreon",
+    username: nnda,
+    main,
+  }
+
+, github: LinkGroupItem = {
+    name: "GitHub",
+    url: "github.com/nndda",
+    icon: "github",
+    username: nndda,
+  }
+;
 
 export default [
   { // ------------------------------------------------------------------------
-    group: "My Main Works",
+    group: "MY MAIN WORKS",
     desc: "Everything I do.",
     links: [
       {
-        name: "GitHub",
-        url: "github.com/nndda",
-        icon: "github",
-        username: nndda,
+        ... github,
+        main,
       },
       {
         name: "itch.io",
         url: "nnda.itch.io",
         icon: "itchdotio",
         username: nnda,
-        main: true,
+        main,
       },
       patreon,
       {
         name: "TikTok",
         url: "tiktok.com/@nnda.dev",
         icon: "tiktok",
-        username: "@nnda.dev",
-        inactive: true,
+        username: at_nnda_dot_dev,
+        inactive,
       },
       {
         name: "YouTube",
         url: "youtube.com/@nnda_dev",
         icon: "youtube",
         username: at_nnda_dev,
-        inactive: true,
+        inactive,
       },
     ],
   },
   { // ------------------------------------------------------------------------
-    group: "Socials",
+    group: "SOCIALS",
     desc: "Places to yell at me.",
     links: [
       {
         name: "Bluesky",
         url: "bsky.app/profile/nnda.dev",
         icon: "bluesky",
-        username: "@nnda.dev",
+        username: at_nnda_dot_dev,
+        main,
       },
       {
         name: "Mastodon",
         url: "mastodon.art/@nnda",
         icon: "mastodon",
         username: at_nnda,
-        inactive: true,
+        // inactive,
       },
       {
         name: "Twitter",
         url: "twitter.com/@nnda_dev",
         icon: "twitter",
         username: at_nnda_dev,
-        inactive: true,
+        inactive,
       },
     ],
   },
   { // ------------------------------------------------------------------------
-    group: "Artworks & Illustrations",
+    group: "ARTWORKS & ILLUSTRATIONS",
     desc: "Anime girls, cats, and anime catgirls drawing.",
     links: [
       {
@@ -90,24 +103,26 @@ export default [
         url: "artstation.com/nnda",
         icon: "artstation",
         username: nnda,
+        main,
       },
       {
         name: "VGen",
         url: "vgen.co/nnda",
         icon: "./icons/vgen.avif",
         username: at_nnda,
-        inactive: true,
+        main,
+        // inactive,
       },
       {
         name: "cara.app",
         url: "cara.app/nnda",
         username: nnda,
-        inactive: true,
+        inactive,
       },
     ],
   },
   {
-    group: "Gaming",
+    group: "GAMING",
     desc: "Occasional & recreational drum smashing.",
     links: [
       {
@@ -115,12 +130,13 @@ export default [
         url: "osu.ppy.sh/users/10614731",
         icon: "./icons/osu.avif",
         username: nnda,
-        inactive: true,
+        inactive,
+        main,
       },
     ],
   },
   { // ------------------------------------------------------------------------
-    group: "Support",
+    group: "SUPPORT",
     desc: "Gimme mone plzzz.",
     icon: "heart",
     links: [
@@ -130,6 +146,7 @@ export default [
         url: "ko-fi.com/nnda",
         icon: "./icons/ko-fi.avif",
         username: nnda,
+        main,
       },
       // {
       //   name: "Liberapay",
