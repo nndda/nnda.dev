@@ -7,30 +7,56 @@ export default function (d: Document) {
   // --------------------------------------------------------------------------
 
   const
-    headerEl = d.getElementById("header")!
-  , headerClasses = headerEl.classList
-  , headerCollapseEl = d.querySelector(".header-collapse")!
+    headerEl = d.getElementById("header")
   ;
 
-  let backTopNotLoaded = true;
+  if (headerEl) {
+    let backTopNotLoaded = true;
 
-  observe(entry => {
+    const
+      headerClasses = headerEl.classList
+    , headerCollapseEl = d.querySelector(".header-collapse")
+    ;
 
-    const active = entry.intersectionRatio <= 0;
+    if (headerCollapseEl) {
+      observe(entry => {
 
-    headerClasses.toggle("active", active);
+        const active = entry.intersectionRatio <= 0;
 
-    if (backTopNotLoaded) {
-      import("./components/back-to-top")
-        .then(({ default: init }) => {
-          init(d, headerEl);
-        })
-      ;
+        headerClasses.toggle("active", active);
 
-      backTopNotLoaded = false;
+        if (backTopNotLoaded) {
+          import("./components/back-to-top")
+            .then(({ default: init }) => {
+              init(d, headerEl);
+            })
+          ;
+
+          backTopNotLoaded = false;
+        }
+
+      })(headerCollapseEl);
     }
 
-  })(headerCollapseEl);
+    // --------------------------------------------------------------------------
+
+    const resizeObserver = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        if (entry.contentRect.width <= 700) {
+
+          import("./components/mobile-navbar")
+            .then(({ default: init }) => {
+              init(d, headerEl);
+            })
+          ;
+
+          resizeObserver.disconnect();
+        };
+      }
+    });
+
+    resizeObserver.observe(headerEl);
+  }
 
   // --------------------------------------------------------------------------
 
@@ -47,25 +73,6 @@ export default function (d: Document) {
       })
     ;
   }
-
-  // --------------------------------------------------------------------------
-
-  const resizeObserver = new ResizeObserver(entries => {
-    for (const entry of entries) {
-      if (entry.contentRect.width <= 700) {
-
-        import("./components/mobile-navbar")
-          .then(({ default: init }) => {
-            init(d, headerEl);
-          })
-        ;
-
-        resizeObserver.disconnect();
-      };
-    }
-  });
-
-  resizeObserver.observe(headerEl);
 
   // --------------------------------------------------------------------------
 
