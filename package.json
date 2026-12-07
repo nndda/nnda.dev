@@ -28,7 +28,8 @@
     "lint:styles": "stylelint --config ./dev/config/stylelint.config.mts",
     "lint:scripts": "eslint --config ./dev/config/eslint.config.ts",
     "fetch:gh": "bun --bun run ./src/data/get/gh.ts",
-    "fetch:ext": "bun --bun run ./src/data/get/external.ts"
+    "fetch:ext": "bun --bun run ./src/data/get/external.ts",
+    "post:build": "bun --bun run ./src/misc/index.ts"
   },
   "engines": {
     "bun": "^1.4.5"
