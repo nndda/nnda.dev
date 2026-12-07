@@ -202,14 +202,14 @@ jobs:
 
         shell: bash
         env:
-          GH_PAT: ${{ secrets.GH_PAT }}
-          GH_PAT_EXT: ${{ secrets.GH_PAT_EXT }}
-          SITE_EXT: ${{ secrets.SITE_EXT }}
+          GH_PAT__METRICS: ${{ secrets.GH_PAT__METRICS }}
+          GH_PAT__EXTERNAL: ${{ secrets.GH_PAT__EXTERNAL }}
+          SITE_REPO_EXT: ${{ secrets.SITE_REPO_EXT }}
           COMMIT_SHA: ${{ github.sha }}
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4.0.0
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN__DEPLOYMENT }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy --commit-dirty=true --project-name nnda /nnda.dev/dist/

@@ -16,5 +16,5 @@ jobs:
       - name: Clean up workflows
         run: chmod +x ./util/gh-workflow-cleanup.sh && ./util/gh-workflow-cleanup.sh
         env:
-          GH_PAT: ${{ secrets.GH_PAT }}
+          GH_PAT__METRICS: ${{ secrets.GH_PAT__METRICS }}
           SITE_REPO: ${{ github.repository }}

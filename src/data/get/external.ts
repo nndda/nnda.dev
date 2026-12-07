@@ -3,8 +3,8 @@ import { join, sep } from "path";
 import { root } from "@dev/util";
 
 for (const env of [
-  "GH_PAT_EXT",
-  "SITE_EXT",
+  "GH_PAT__EXTERNAL",
+  "SITE_REPO_EXT",
 ]) {
   if (!(env in process.env)) {
     console.error(env + " env not set");
@@ -19,11 +19,11 @@ const
     force: true,
   }
 , res = await fetch(
-    `https://api.github.com/repos/${process.env.SITE_EXT}/tarball`,
+    `https://api.github.com/repos/${process.env.SITE_REPO_EXT}/tarball`,
     {
       headers: {
         "Accept": "application/vnd.github+json",
-        "Authorization": `Bearer ${process.env.GH_PAT_EXT}`,
+        "Authorization": `Bearer ${process.env.GH_PAT__EXTERNAL}`,
         "X-GitHub-Api-Version": "2026-03-10",
       },
     },

@@ -7,17 +7,17 @@ fi
 remove_run() {
   curl -L \
     -X DELETE \
-    -H "Authorization: Bearer $GH_PAT" \
+    -H "Authorization: Bearer $GH_PAT__WORKFLOW_PURGE" \
     -H "Accept: application/vnd.github+json" \
-    -H "X-GitHub-Api-Version: 2022-11-28" \
+    -H "X-GitHub-Api-Version: 2026-03-10" \
     "https://api.github.com/repos/$SITE_REPO/actions/runs/$1"
 }
 
 get_runs() {
   curl -sL \
-    -H "Authorization: token $GH_PAT" \
+    -H "Authorization: Bearer $GH_PAT__WORKFLOW_PURGE" \
     -H "Accept: application/vnd.github+json" \
-    -H "X-GitHub-Api-Version: 2022-11-28" \
+    -H "X-GitHub-Api-Version: 2026-03-10" \
     "https://api.github.com/repos/$SITE_REPO/actions/workflows/$1/runs?per_page=100&page=$2"
 }
 
@@ -58,9 +58,9 @@ while read -r workflow; do
   done
 
 done < <(curl -sL \
-  -H "Authorization: token $GH_PAT" \
+  -H "Authorization: Bearer $GH_PAT__WORKFLOW_PURGE" \
   -H "Accept: application/vnd.github+json" \
-  -H "X-GitHub-Api-Version: 2022-11-28" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
   "https://api.github.com/repos/$SITE_REPO/actions/workflows" \
   | jq -c ".workflows[]"
 )

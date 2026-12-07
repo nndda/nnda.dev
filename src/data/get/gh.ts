@@ -3,7 +3,7 @@ import platforms from "../site-platforms";
 import { resolve } from "path";
 
 for (const env of [
-  "GH_PAT",
+  "GH_PAT__METRICS",
 ]) {
   if (!(env in process.env)) {
     console.error(env + " env not set");
@@ -16,7 +16,7 @@ const
 
 , ghHeaders = {
     "Accept": "application/vnd.github+json",
-    "Authorization": `Bearer ${process.env.GH_PAT}`,
+    "Authorization": `Bearer ${process.env.GH_PAT__METRICS}`,
     "X-GitHub-Api-Version": "2026-03-10",
   }
 
@@ -198,7 +198,7 @@ async function fetchContribsRanged(dateFrom?: string, dateTo?: string): Promise<
         await fetch("https://api.github.com/graphql", {
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${process.env.GH_PAT}`,
+            "Authorization": `Bearer ${process.env.GH_PAT__METRICS}`,
           },
           method: "POST",
           body: JSON.stringify({"query": getContribsQuery(dateFrom, dateTo)}),
