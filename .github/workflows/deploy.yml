@@ -195,7 +195,9 @@ jobs:
 
           python -m venv .
           source bin/activate
+          pip install -r ./dev/config/requirements.txt
 
+          bun install --frozen-lockfile --exact --offline
           bun run build
 
           cp dev/config/wrangler.toml .

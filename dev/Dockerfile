@@ -32,17 +32,14 @@ RUN apt update && \
     python3-venv \
     unzip \
     && rm -rf /var/lib/apt/lists/* \
-    && ln -s /usr/bin/python3 /usr/bin/python
-
-# Bun
-RUN curl -fsSL https://bun.com/install | bash -s "bun-v1.4.4"
+    && ln -s /usr/bin/python3 /usr/bin/python && \
+    curl -fsSL https://bun.com/install | bash -s "bun-v1.4.4"
 
 ENV BUN_INSTALL="/root/.bun"
 ENV PATH="$BUN_INSTALL/bin:$PATH"
 
-RUN bun ci
-
-# Python
-RUN python -m venv . && \
-  source ./bin/activate && \
-  pip install -r requirements.txt
+RUN bun install --frozen-lockfile --exact && \
+    python -m venv . && \
+    source ./bin/activate && \
+    pip install -r requirements.txt && \
+    rm -rf ./*
