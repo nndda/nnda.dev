@@ -1,6 +1,6 @@
 import Handlebars from "handlebars";
 
-import icons from "@/scripts/build/icons/global.links";
+import icons from "@/scripts/build/icons/global-links";
 const reHost = /(.+)\/{1}?/;
 
 export default {
