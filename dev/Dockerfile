@@ -6,7 +6,7 @@ WORKDIR /nnda.dev
 COPY \
   package.json \
   bun.lock \
-  config/requirements.txt \
+  dev/config/requirements.txt \
   ./
 
 # RUN \
