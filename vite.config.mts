@@ -2,6 +2,7 @@ import { relative, resolve } from 'path';
 import type { UserConfig } from 'vite';
 
 import tsconfig from "./tsconfig.json" with {type: "json"};
+import miscFiles from "./src/misc/";
 
 const aliasObj = [
   ... Object
@@ -93,5 +94,21 @@ export default {
 
   server: {
     port: 2604,
-  }
+  },
+
+  plugins: [
+    {
+      name: "output-misc",
+
+      generateBundle() {
+        for (const [ fileName, source ] of Object.entries(miscFiles)) {
+          this.emitFile({
+            type: "asset",
+            fileName,
+            source,
+          });
+        }
+      }
+    },
+  ],
 } satisfies UserConfig;

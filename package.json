@@ -16,7 +16,7 @@
     "dev": "bun run start",
     "dev:vite": "bunx --bun vite --config ./vite.config.mts",
     "start": "bun build:data && bun build:pages && concurrently 'bun dev:vite' 'bun run watch:data'",
-    "build": "bun fetch:gh && bun fetch:ext && bun build:data && bun build:pages && bunx --bun vite build --config ./vite.config.mts && bun run post:build",
+    "build": "bun fetch:gh && bun fetch:ext && bun build:data && bun build:pages && bunx --bun vite build --config ./vite.config.mts",
     "build:data": "bun --bun run ./src/scripts/build/index.ts",
     "build:pages": "bun --bun run ./src/views/index.ts",
     "build:icons": "bun --bun run ./src/scripts/build/icons.ts",
@@ -28,8 +28,7 @@
     "lint:styles": "stylelint --config ./dev/config/stylelint.config.mts",
     "lint:scripts": "eslint --config ./dev/config/eslint.config.ts",
     "fetch:gh": "bun --bun run ./src/data/get/gh.ts",
-    "fetch:ext": "bun --bun run ./src/data/get/external.ts",
-    "post:build": "bun --bun run ./src/misc/index.ts"
+    "fetch:ext": "bun --bun run ./src/data/get/external.ts"
   },
   "engines": {
     "bun": "^1.4.5"
