@@ -1,4 +1,4 @@
-import illustrationsHomeData from "../../data/illustrations/out/home";
+import illustrationsHomeData from "@/data/illustrations/out/home";
 
 export interface IllustrationItem {
   title: string,

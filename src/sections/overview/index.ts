@@ -1,9 +1,9 @@
 import { buildSvg } from "@runtime";
 
-import icons from "../build/icons/overview";
-import stacksData, { type StacksData } from "../../data/site-stacks";
+import icons from "@/scripts/build/icons/overview";
+import stacksData, { type StacksData } from "@/data/site-stacks";
 
-type OverviewStats = typeof import("../../public/overview-stats.json");
+type OverviewStats = typeof import("@/public/overview-stats.json");
 
 fetch("/overview-stats.json")
   .then((res: Response): Promise<OverviewStats> => res.json())

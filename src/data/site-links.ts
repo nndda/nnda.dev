@@ -1,7 +1,7 @@
 import type {
   LinkGroup,
   LinkGroupItem,
-} from "/@/sections/links";
+} from "@/sections/links";
 
 const
   // Common usernames

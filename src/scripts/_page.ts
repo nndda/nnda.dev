@@ -1,9 +1,10 @@
 import { initIcons } from "./runtime";
 
-const d = document;
+// const d = document;
 
-import init from "./main";
-init(d);
+(await import("./main")).default(document);
+// import init from "./main";
+// init(d);
 
 if (window.location.pathname.startsWith("/blog/")) {
   initIcons(

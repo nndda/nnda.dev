@@ -1,4 +1,4 @@
-@use "/@styles/variables" as *;
+@use "@styles/variables" as *;
 
 @use "critical";
 
@@ -8,15 +8,15 @@
 @use "animations";
 @use "main.animations";
 
-@use "/@sections/header/" as *;
-@use "/@sections/footer/" as *;
-@use "/@sections/profile/" as *;
-@use "/@sections/announcement/" as *;
-@use "/@sections/blog/" as *;
-// @use "/@sections/overview/" as *;
-@use "/@sections/projects/" as *;
-@use "/@sections/illustrations/" as *;
-@use "/@sections/links/" as *;
+@use "@/sections/header/" as *;
+@use "@/sections/footer/" as *;
+@use "@/sections/profile/" as *;
+@use "@/sections/announcement/" as *;
+@use "@/sections/blog/" as *;
+// @use "@/sections/overview/" as *;
+@use "@/sections/projects/" as *;
+@use "@/sections/illustrations/" as *;
+@use "@/sections/links/" as *;
 @use "input";
 @use "extra";
 
