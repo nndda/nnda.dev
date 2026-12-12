@@ -23,37 +23,45 @@ export interface LinkGroupItem {
 const
   linkItems = document.querySelectorAll("#links .link-item") as NodeListOf<HTMLElement>
 , linksHTMLStr: string[] = []
+, iconSkull = buildSvg(icons["skull"], 24, 24, "inactive")
+, iconLinks = buildSvg(icons["links"], 19, 19, "links")
 ;
 
-for (const group of linksData) {
-  for (const link of group.links) {
-    linksHTMLStr.push(`${[
+let n = 0;
 
-      ]}<a href="https://${link.url}" target="_blank" rel="me nofollow noopener noreferrer" referrerpolicy="no-referrer" data-link-name="${link.name}">${
-          (link.icon ?? "links") in icons
-            ? buildSvg(
-                icons[link.icon ?? "links"],
-                19, 19,
-                "links",
-              )
-            : `<img src="${String(link.icon)}" alt="" width="19" height="19">`
+// is it really is more performant???????????
+linksHTMLStr.length = linkItems.length;
+
+for (const { links } of linksData) {
+  for (const link of links) {
+
+    linkItems[n].setAttribute("data-link-name", link.name);
+
+    linksHTMLStr[n++] = `${[
+
+      ]}<a href="https://${ link.url }" target="_blank" rel="me nofollow noopener noreferrer" referrerpolicy="no-referrer">${
+          link.icon
+            ? link.icon in icons
+              ? buildSvg(icons[link.icon], 19, 19, "links")
+              : `<img src="${link.icon}" alt="" width="19" height="19">`
+            : iconLinks
         }${[
 
-        ]}<span>${[
+        ]}<b>${[
 
-          ]}${link.name}<br>${[
+          ]}${ link.name }<br>${[
 
           ]}<code>${[
-            ]}${link.username || link.url}${[
+            ]}${ link.username }${[
           ]}</code>${[
 
-        ]}</span>${[
+        ]}</b>${[
 
-        ]}${link.inactive ? buildSvg(icons["skull"], 24, 24, "inactive") : ""}${[
+        ]}${ link.inactive ? iconSkull : "" }${[
 
       ]}</a>${[
 
-    ]}`);
+    ]}`;
   }
 }
 

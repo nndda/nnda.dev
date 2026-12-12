@@ -5,10 +5,19 @@
 @use "./index.var.scss" as links;
 
 @mixin link-style($color, $color_override: null) {
-  @if $color_override {
-    color: $color_override;
+
+  @if $color == black {
+    background: $background-light;
   } @else {
-    color: color.mix($color, white, 50%);
+    background: color.mix($color, $background-dark, 15%);
+  }
+
+  & a {
+    @if $color_override {
+      color: $color_override;
+    } @else {
+      color: color.mix($color, white, 50%);
+    }
   }
 
   & svg {
@@ -23,32 +32,32 @@
 .link-item {
   position: relative;
 
+  /* Default */
+  @include link-style(black, white);
+
+  @each $link_name, $color in (
+    "itch.io": #FA5C5C,
+    "ArtStation": #13AFF0,
+    "Mastodon": #6364FF,
+    "Bluesky": #0285FF,
+    "Liberapay": #F6C915,
+    "Ko-fi": #FF6433,
+    "OSU!": #FF66AA,
+    "Twitter": #009ef7,
+    "VGen": #b8ff26,
+    "YouTube": color.mix($text, #FF0000, 20%),
+    "GitLab": #fc6d26,
+    "Codeberg": #2185d0,
+  ) {
+    &[data-link-name="#{$link_name}"] {
+      @include link-style($color);
+    }
+  }
+
   & > a {
     display: flex;
     gap: links.$item-gap;
     align-items: center;
-
-    /* Default */
-    @include link-style(black, white);
-
-    @each $link_name, $color in (
-      "itch.io": #FA5C5C,
-      "ArtStation": #13AFF0,
-      "Mastodon": #6364FF,
-      "Bluesky": #0285FF,
-      "Liberapay": #F6C915,
-      "Ko-fi": #FF6433,
-      "OSU!": #FF66AA,
-      "Twitter": #009ef7,
-      "VGen": #b8ff26,
-      "YouTube": color.mix($text, #FF0000, 20%),
-      "GitLab": #fc6d26,
-      "Codeberg": #2185d0,
-    ) {
-      &[data-link-name="#{$link_name}"] {
-        @include link-style($color);
-      }
-    }
 
     &:not(:hover) {
       text-decoration: none;
@@ -61,6 +70,7 @@
 
     & code {
       font-size: .9em;
+      font-weight: 400;
     }
   }
 

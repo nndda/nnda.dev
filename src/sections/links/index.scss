@@ -91,9 +91,18 @@
   min-width: 4em + $card-padding * 2;
   // Precalc to avoid CLS
   min-height: links.$icon-size + links.$item-gap + $card-padding * 2;
+  background: $background-light;
+
+  transition:
+    background .65s ease
+  , scale .5s ease
+  ;
 
   &.main {
     flex-basis: calc(50% - 1em);
-    background: $background-light;
+  }
+
+  &.skeleton {
+    scale: .96;
   }
 }
