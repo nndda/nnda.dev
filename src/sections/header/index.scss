@@ -4,6 +4,7 @@
 @use "./index.mobile.scss" as mobile;
 
 #header {
+
   position: fixed;
   top: 0;
   left: auto;
@@ -14,6 +15,7 @@
   width: 100%;
   max-width: 1700px;
   padding: $header-padding-outer 2em;
+  contain: paint;
   font-size: 1.1em;
 
   transition: transform .6s ease;
@@ -36,13 +38,13 @@
 
     content: "";
 
-    background: rgba($background-dark, .8);
+    background: rgba($background-dark, .9);
 
     border-bottom: 1px solid rgba($text-secondary, .3);
 
     opacity: 0;
 
-    backdrop-filter: blur(8px);
+    // backdrop-filter: blur(8px);
 
     transition: opacity .8s ease;
   }
