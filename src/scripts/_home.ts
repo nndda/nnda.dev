@@ -1,4 +1,4 @@
-import { importLazy, initIcons, loadCSS } from "@runtime";
+import { importLazySections, initIcons, loadCSS } from "@runtime";
 
 const d = document;
 
@@ -40,55 +40,40 @@ scrollEv();
 addEventListener("resize", resizeEv, passiveEvOpt);
 addEventListener("scroll", scrollEv, passiveEvOpt);
 
-// import styleOverview from "../styles/sections/_overview.lazy.scss?url";
-//
-// importLazy(
-//   d.getElementById("overview")!,
-//   "25px",
-//   () => import("./sections/overview"),
-//   () => loadCSS(styleOverview),
-// );
-
-
 import styleBlog from "@/sections/blog/index.lazy.scss?url";
-
-importLazy(
-  d.getElementById("blog")!,
-  "200px",
-  () => import("@/sections/blog/"),
-  () => loadCSS(styleBlog),
-);
-
-
 import styleProjects from "@/sections/projects/index.lazy.scss?url";
-
-importLazy(
-  d.getElementById("projects")!,
-  "180px",
-  () => import("@/sections/projects/"),
-  () => loadCSS(styleProjects),
-);
-
-
 import styleIllustrations from "@/sections/illustrations/index.lazy.scss?url";
-
-importLazy(
-  d.getElementById("illustrations")!,
-  "200px",
-  () => import("@/sections/illustrations/"),
-  () => loadCSS(styleIllustrations),
-);
-
-
 import styleLinks from "@/sections/links/index.lazy.scss?url";
+import styleFooter from "@/sections/footer/index.lazy.scss?url";
 
-importLazy(
-  d.getElementById("links")!,
-  "200px",
-  () => import("@/sections/links/"),
-  () => loadCSS(styleLinks),
-);
+importLazySections({
 
+  "blog": [
+    () => import("@/sections/blog/"),
+    styleBlog,
+  ],
+
+  "projects": [
+    () => import("@/sections/projects/"),
+    styleProjects,
+  ],
+
+  "illustrations": [
+    () => import("@/sections/illustrations/"),
+    styleIllustrations,
+  ],
+
+  "links": [
+    () => import("@/sections/links/"),
+    styleLinks,
+  ],
+
+  "footer": [
+    () => import("@/sections/footer/"),
+    styleFooter,
+  ],
+
+});
 
 const
   sections: Record<string, {

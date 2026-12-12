@@ -20,55 +20,59 @@ export interface LinkGroupItem {
   inactive?: true,
 }
 
-const
-  linkItems = document.querySelectorAll("#links .link-item") as NodeListOf<HTMLElement>
-, linksHTMLStr: string[] = []
-, iconSkull = buildSvg(icons["skull"], 24, 24, "inactive")
-, iconLinks = buildSvg(icons["links"], 19, 19, "links")
-;
+export default function (_d: Document, section: HTMLElement) {
 
-let n = 0;
+  const
+    linkItems = section.querySelectorAll(".link-item") as NodeListOf<HTMLElement>
+  , linksHTMLStr: string[] = []
+  , iconSkull = buildSvg(icons["skull"], 24, 24, "inactive")
+  , iconLinks = buildSvg(icons["links"], 19, 19, "links")
+  ;
 
-// is it really is more performant???????????
-linksHTMLStr.length = linkItems.length;
+  let n = 0;
 
-for (const { links } of linksData) {
-  for (const link of links) {
+  // is it really is more performant???????????
+  linksHTMLStr.length = linkItems.length;
 
-    linkItems[n].setAttribute("data-link-name", link.name);
+  for (const { links } of linksData) {
+    for (const link of links) {
 
-    linksHTMLStr[n++] = `${[
+      linkItems[n].setAttribute("data-link-name", link.name);
 
-      ]}<a href="https://${ link.url }" target="_blank" rel="me nofollow noopener noreferrer" referrerpolicy="no-referrer">${
-          link.icon
-            ? link.icon in icons
-              ? buildSvg(icons[link.icon], 19, 19, "links")
-              : `<img src="${link.icon}" alt="" width="19" height="19">`
-            : iconLinks
-        }${[
+      linksHTMLStr[n++] = `${[
 
-        ]}<b>${[
+        ]}<a href="https://${ link.url }" target="_blank" rel="me nofollow noopener noreferrer" referrerpolicy="no-referrer">${
+            link.icon
+              ? link.icon in icons
+                ? buildSvg(icons[link.icon], 19, 19, "links")
+                : `<img src="${link.icon}" alt="" width="19" height="19">`
+              : iconLinks
+          }${[
 
-          ]}${ link.name }<br>${[
+          ]}<b>${[
 
-          ]}<code>${[
-            ]}${ link.username }${[
-          ]}</code>${[
+            ]}${ link.name }<br>${[
 
-        ]}</b>${[
+            ]}<code>${[
+              ]}${ link.username }${[
+            ]}</code>${[
 
-        ]}${ link.inactive ? iconSkull : "" }${[
+          ]}</b>${[
 
-      ]}</a>${[
+          ]}${ link.inactive ? iconSkull : "" }${[
 
-    ]}`;
+        ]}</a>${[
+
+      ]}`;
+    }
   }
+
+  setTimeout(() => {
+    for (let i = 0; i < linkItems.length; i++) {
+      setTimeout(() => {
+        hydrate(linkItems[i], linksHTMLStr[i]);
+      }, Math.random() * 450);
+    }
+  }, 500);
+
 }
-
-setTimeout(() => {
-  for (let i = 0; i < linkItems.length; i++) {
-    setTimeout(() => {
-      hydrate(linkItems[i], linksHTMLStr[i]);
-    }, Math.random() * 450);
-  }
-}, 500);

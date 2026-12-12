@@ -13,19 +13,24 @@ export interface IllustrationGallery {
   items: IllustrationItem[],
 }
 
-const imgEls = document.querySelectorAll("#illustrations figure img") as NodeListOf<HTMLImageElement>;
+export default function (_d: Document, section: HTMLElement) {
 
-for (let n = imgEls.length; 0 < n--;) {
-  imgEls[n].addEventListener("load", () => {
-    imgEls[n].classList.add("loaded");
-  }, {
-    once: true,
-    passive: true,
-  });
+  const
+    imgEls = section.querySelectorAll("figure img") as NodeListOf<HTMLImageElement>
+  ;
 
-  setTimeout(() => {
-    requestAnimationFrame(() => {
-      imgEls[n].src = illustrationsHomeData[n];
+  for (let n = imgEls.length; 0 < n--;) {
+    imgEls[n].addEventListener("load", () => {
+      imgEls[n].classList.add("loaded");
+    }, {
+      once: true,
+      passive: true,
     });
-  }, Math.random() * 560);
+
+    setTimeout(() => {
+      requestAnimationFrame(() => {
+        imgEls[n].src = illustrationsHomeData[n];
+      });
+    }, Math.random() * 560);
+  }
 }

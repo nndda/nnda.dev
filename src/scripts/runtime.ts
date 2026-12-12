@@ -47,49 +47,47 @@ export function observe(
   return observer.observe.bind(observer);
 }
 
-type FunPromise = (...bruh: any) => Promise<any>;
+type SectionInit = (
+  d: Document,
+  el: HTMLElement,
+) => void;
 
-function promiseify(mod: FunPromise): Promise<any> {
-  return mod();
-}
+export function importLazySections(sections: Record<string, [
+  () => Promise<{ default: SectionInit }>,
+  string,
+]>): void {
 
-export function importLazy(
-  element: Element,
-  rootMargin: string,
-  ...imports: FunPromise[]
-) {
-  let retry = 0;
+  const
 
-  function importInit() {
-    Promise
-      .all(imports.map(promiseify))
-      .catch(() => {
-        setTimeout(() => {
-          if (retry < 5) {
-            retry += 1;
-            importInit();
-          }
-        }, 500 + retry * 500);
-      })
-    ;
-  }
+    lazyObserver = new IntersectionObserver((entries, observer) => {
 
-  observe(
-    (
-      entry: IntersectionObserverEntry,
-      observerObj: IntersectionObserver,
-    ) => {
-      if (entry.isIntersecting) {
-        importInit();
-
-        observerObj.disconnect();
+      if (entries.length === 0) {
+        observer.disconnect();
       }
-    }, rootMargin
-  )(
-    element
-  );
-}
 
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+
+          const [ sectionInit, sectionStylesheetURL ] = sections[entry.target.id];
+
+          // TODO: error handling
+          loadCSS(sectionStylesheetURL);
+          sectionInit().then(({ default: init }) => init(document, entry.target as HTMLElement));
+        }
+      }
+
+    }, {
+      root: document,
+      threshold: 0,
+      rootMargin: "200px",
+    })
+  ;
+
+  for (const id in sections) {
+    lazyObserver.observe(document.getElementById(id)!);
+  }
+}
 
 export function initAnim(
   element: Element,
