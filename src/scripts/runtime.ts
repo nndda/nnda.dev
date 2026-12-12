@@ -47,26 +47,31 @@ export function observe(
   return observer.observe.bind(observer);
 }
 
+type FunPromise = (...bruh: any) => Promise<any>;
+
+function promiseify(mod: FunPromise): Promise<any> {
+  return mod();
+}
 
 export function importLazy(
   element: Element,
   rootMargin: string,
-  ...imports: (() => Promise<any>)[]
+  ...imports: FunPromise[]
 ) {
   let retry = 0;
 
   function importInit() {
-    Promise.all(
-      imports.map((val: () => Promise<any>): Promise<any> => val())
-    )
-    .catch(() => {
-      setTimeout(() => {
-        if (retry < 5) {
-          retry += 1;
-          importInit();
-        }
-      }, 500 + retry * 500);
-    });
+    Promise
+      .all(imports.map(promiseify))
+      .catch(() => {
+        setTimeout(() => {
+          if (retry < 5) {
+            retry += 1;
+            importInit();
+          }
+        }, 500 + retry * 500);
+      })
+    ;
   }
 
   observe(

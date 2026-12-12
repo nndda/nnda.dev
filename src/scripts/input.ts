@@ -15,7 +15,7 @@ export default function (d: Document) {
 
   for (const el of d.querySelectorAll(".checkbox")) {
     const
-      isRadio: boolean = (el.querySelector("input") as HTMLInputElement).type === "radio"
+      isRadio = el.querySelector("input")?.type === "radio"
     ;
 
     el.querySelector(".checked")!.innerHTML = isRadio ? iconsCompiled["cirChk"] : iconsCompiled["sqChk"];
