@@ -22,6 +22,29 @@
     }
   }
 
+  & a[href^="/#"] {
+    margin-inline: -1ch;
+
+    &::before, &::after {
+      font-family: "Ubuntu Sans Mono", monospace;
+      font-weight: 700;
+      content: "{";
+      opacity: 0;
+    }
+
+    &::after {
+      content: "}";
+    }
+  }
+
+  & a.active {
+    color: $secondary;
+
+    &::before, &::after {
+      // color: $primary;
+      opacity: 1;
+    }
+  }
 }
 
 #header {

@@ -88,3 +88,53 @@ importLazy(
   () => import("@/sections/links/"),
   () => loadCSS(styleLinks),
 );
+
+
+const
+  sections: Record<string, {
+    el: HTMLElement,
+    on: Function,
+    off: Function,
+  }> = {}
+
+, active = "active"
+, navbarEl = d.getElementById("navbar")!
+;
+
+for (const id of [
+  "projects",
+  "illustrations",
+  "links",
+]) {
+  const
+    a = navbarEl.querySelector(`a[href="/#${id}"]`)!.classList
+  , el = d.getElementById(id)!
+  ;
+
+  sections[id] = {
+    el,
+
+    on: () => a.add(active),
+    off: () => a.remove(active),
+  };
+}
+
+const
+  scrollspyObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const section = sections[entry.target.id];
+
+      if (entry.isIntersecting) {
+        section.on();
+      } else {
+        section.off();
+      }
+    }
+  }, {
+    rootMargin: "-40% 0% -60% 0%",
+  })
+;
+
+for (const id in sections) {
+  scrollspyObserver.observe(sections[id].el);
+}
