@@ -6,20 +6,12 @@
   border-top: 1px solid $border-dark-70;
   border-bottom: 1px solid $border-dark-70;
 
-  & h1 {
-    padding-top: 0;
-    // margin-bottom: 1em;
-    margin: 0;
-    font-size: 1.25em;
-    border: 0;
-  }
-
   & blockquote {
     margin: 0;
     overflow: hidden;
     border: 1px solid color.mix($tertiary, $background, 60%);
 
-    & > h2 {
+    & > h1 {
       position: relative;
       top: -$card-padding;
       left: -$card-padding;
@@ -27,6 +19,7 @@
       padding: .75em 1em;
       margin: 0;
       font-size: 1.2em;
+      font-weight: 700;
       color: color.mix($tertiary, $text, 70%);;
       background: color.mix($tertiary, $background, 12.5%);
 
@@ -35,8 +28,11 @@
       }
     }
 
-    & > p {
-      margin: .3em;
+    & > h2 {
+      position: relative;
+      top: -.25em;
+      margin: 0;
+      font-weight: 400;
     }
   }
 }
