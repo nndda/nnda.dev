@@ -1,3 +1,4 @@
+import textScrambler from "@/components/text-scrambler";
 import illustrationsHomeData from "@/data/illustrations/out/home";
 
 export interface IllustrationItem {
@@ -33,4 +34,10 @@ export default function (_d: Document, section: HTMLElement) {
       });
     }, Math.random() * 560);
   }
+
+  textScrambler(
+    section.querySelector(".jp") as HTMLElement,
+    "イラスト",
+    "ILLUSTRATIONS",
+  );
 }

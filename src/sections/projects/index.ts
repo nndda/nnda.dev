@@ -1,5 +1,6 @@
 import { buildSvg } from "@runtime";
 import projectsData from "@/data/site-projects";
+import textScrambler from "@/components/text-scrambler";
 
 const icons = (await import("@/scripts/build/icons/projects")).default;
 
@@ -97,4 +98,10 @@ export default function (_d: Document, section: HTMLElement) {
       });
     }, 150 + Math.random() * 320);
   }
+
+  textScrambler(
+    section.querySelector(".jp") as HTMLElement,
+    "プロジェクト",
+    "PROJECTS",
+  );
 }

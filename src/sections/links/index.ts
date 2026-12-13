@@ -1,4 +1,5 @@
 import { buildSvg, hydrate } from "@runtime";
+import textScrambler from "@/components/text-scrambler";
 
 import linksData from "@/data/site-links";
 import icons from "@/scripts/build/icons/links";
@@ -75,4 +76,9 @@ export default function (_d: Document, section: HTMLElement) {
     }
   }, 500);
 
+  textScrambler(
+    section.querySelector(".jp") as HTMLElement,
+    "リンクス",
+    "LINKS",
+  );
 }
