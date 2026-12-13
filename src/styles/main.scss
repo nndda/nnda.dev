@@ -98,6 +98,8 @@ main {
   & > section {
     position: relative;
     padding-inline: .5em;
+
+    contain: content;
     background: $background-dark;
 
     & > .section-inner {
@@ -325,8 +327,8 @@ ul.cta-container {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
   height: 100%;
-  contain: paint;
   pointer-events: none;
 
   & > .fg {
@@ -433,6 +435,8 @@ ul.cta-container {
 
     height: inherit;
     max-height: inherit;
+
+    contain: content;
   }
 }
 
