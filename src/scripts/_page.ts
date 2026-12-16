@@ -19,7 +19,6 @@ importLazySections({
 
 if (window.location.pathname.startsWith("/blog/")) {
   initIcons(
-    "global-links",
     (await import("./build/icons/global-links")).default,
   );
 }

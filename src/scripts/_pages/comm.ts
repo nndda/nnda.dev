@@ -126,7 +126,7 @@ interface FormJSONData {
 import { initIcons } from "@runtime";
 
 import icons from "../../scripts/build/icons/comm";
-initIcons("comm", icons);
+initIcons(icons);
 
 const
   d: Document = document

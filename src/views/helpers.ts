@@ -13,9 +13,9 @@ import blogComponents from "../blog/components";
 export default {
   ...blogComponents,
 
-  icon: (group: string, name: string, width: number = -1, height: number = -1) => {
+  icon: (name: string, width: number = -1, height: number = -1) => {
     return `
-      <svg class="${group}" data-i="${name}" ${
+      <svg data-i="${name}" ${
       width === -1 ? "" : `width="${width}" height="${height === -1 ? width : height
       }"`}></svg>
     `;

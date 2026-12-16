@@ -33,7 +33,7 @@
           {{#if this.button}}
             <li>
               <a href="{{this.url}}" class="nav-link-btn icon-text">
-                {{{icon "global" this.icon 18 18}}}
+                {{{icon this.icon 18 18}}}
                 {{{this.name}}}
               </a>
             </li>
@@ -41,7 +41,7 @@
             <li>
               <a href="/{{this.url}}">
                 {{#if this.icon}}
-                  {{{icon "global" this.icon 18 18}}}
+                  {{{icon this.icon 18 18}}}
                 {{/if}}
                 {{{this.name}}}
               </a>
@@ -63,7 +63,7 @@
               rel="me nofollow noopener"
               aria-label="{{this.url}}"
             >
-              {{{icon "global" this.icon 18 18}}}
+              {{{icon this.icon 18 18}}}
               {{{this.name}}}
             </a>
           </li>
@@ -77,7 +77,7 @@
       class="nav-link-btn icon-only"
       id="navbar-collapse"
     >
-      {{{icon "global" "angle-down" 36 48}}}
+      {{{icon "angle-down" 36 48}}}
     </button>
     -->
   </nav>
@@ -87,7 +87,7 @@
     class="navbar-button icon-only blank"
     id="navbar-button"
   >
-    {{{icon "global" "bars" 18 20}}}
+    {{{icon "bars" 18 20}}}
   </button>
 </header>
 

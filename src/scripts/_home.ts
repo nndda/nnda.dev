@@ -1,16 +1,16 @@
-import { importLazySections, initIcons, loadCSS } from "@runtime";
-
-const d = document;
-
-(await import("./main")).default(d);
-// import init from "./main";
-// init(d);
-
-import icons from "./build/icons/home";
-initIcons("home", icons);
+import { importLazySections, initIcons } from "@runtime";
 
 const
-  illustContStyle = (d.querySelector(".illust-cont > img") as HTMLElement).style
+  d = document
+, home = d.getElementById("home")!
+;
+
+(await import("./main")).default(d);
+
+initIcons((await import("./build/icons/home")).default, home);
+
+const
+  illustContStyle = (home.querySelector(".illust-cont > img") as HTMLElement).style
 , passiveEvOpt: AddEventListenerOptions = { passive: true, }
 ;
 

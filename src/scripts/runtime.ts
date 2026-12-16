@@ -1,23 +1,29 @@
 // Load and populate lazy-loaded icons
 export function initIcons(
-  selector: string,
-  iconSets: Record<string, string[]>,
+  iconSets: Record<string, [ string, string ]>,
+  element: HTMLElement | Document = document,
 ) {
-  for (const iconEl of document.querySelectorAll("svg." + selector + "[data-i]:not(.loaded)") as NodeListOf<SVGElement>) {
+  for (const iconEl of element.querySelectorAll("svg[data-i]:not(.loaded)")) {
     const
-      [ viewBox, pathD ] = iconSets[iconEl.getAttribute("data-i")!]
+      iconId = iconEl.getAttribute("data-i")
     ;
 
-    iconEl.role = "img";
-    iconEl.ariaHidden = "true";
-    iconEl.setAttribute("focusable", "false");
-    iconEl.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    iconEl.setAttribute("viewBox", viewBox);
-    iconEl.innerHTML = `<path fill="currentColor" d="` + pathD + `"></path>`;
+    if (iconId && iconId in iconSets) {
+      const
+        [ viewBox, pathD ] = iconSets[iconId]
+      ;
 
-    requestAnimationFrame(() => {
-      iconEl.classList.add("loaded");
-    });
+      iconEl.role = "img";
+      iconEl.ariaHidden = "true";
+      iconEl.setAttribute("focusable", "false");
+      iconEl.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      iconEl.setAttribute("viewBox", viewBox);
+      iconEl.innerHTML = `<path fill="currentColor" d="` + pathD + `"></path>`;
+
+      requestAnimationFrame(() => {
+        iconEl.classList.add("loaded");
+      });
+    }
   }
 };
 

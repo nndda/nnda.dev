@@ -1,15 +1,16 @@
 import { initAnim, initIcons } from "@runtime";
 
-import icons from "@/scripts/build/icons/profile";
-initIcons("profile", icons);
-
 const
-  timezoneClock: HTMLElement = document.getElementById("clock-timezone")!
+  section = document.getElementById("profile")!
+, timezoneClock = document.getElementById("clock-timezone")!
 , timezoneOpt: Intl.DateTimeFormatOptions = {
-    timeZone: timezoneClock.getAttribute("data-timezone") as string,
+    timeZone: timezoneClock.getAttribute("data-timezone")!,
     hour12: false,
   }
 ;
+
+import icons from "@/scripts/build/icons/profile";
+initIcons(icons, section);
 
 function updateClock() {
   timezoneClock.textContent = new Date().toLocaleTimeString("en-US", timezoneOpt);

@@ -237,6 +237,7 @@ createMiniIconDefs("input", {
 createIconDefsGrouped(
   "home",
   [
+    faAngleDown,
     faComputerMouse,
     faPaintBrush,
   ],
@@ -252,7 +253,7 @@ createIconDefsGrouped(
     faLanguage,
     faLocationDot,
     faUserTag,
-    faVolumeHigh,
+    // faVolumeHigh,
   ],
 );
 
@@ -304,7 +305,6 @@ createIconDefsGrouped(
 createIconDefsGrouped(
   "global",
   [
-    faAngleDown,
     faBars,
     faBasketShopping,
     faBookBookmark,

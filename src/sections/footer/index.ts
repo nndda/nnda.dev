@@ -34,7 +34,7 @@ export default function (d: Document, section: HTMLElement) {
     ) + " ago";
   }
 
-  initIcons("footer", icons);
+  initIcons(icons, section);
 
   let pkgAttrIdCurrent = 1;
 

@@ -59,9 +59,7 @@ export default function (d: Document) {
   // --------------------------------------------------------------------------
 
   import("./build/icons/global")
-    .then(({ default: icons }) => {
-      initIcons("global", icons);
-    })
+    .then(({ default: icons }) => initIcons(icons))
   ;
 
   if (d.querySelector("input")) {
