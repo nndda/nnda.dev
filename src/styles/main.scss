@@ -97,7 +97,7 @@ main {
 
   & > section {
     position: relative;
-    padding-inline: .5em;
+    padding-inline: $section-padding-inline;
 
     contain: content;
     background: $background-dark;
@@ -105,7 +105,7 @@ main {
     & > .section-inner {
       width: 100%;
       max-width: 1100px;
-      padding: 2em 1em;
+      padding: $section-inner-padding-block $section-inner-padding-inline;
       margin: 0 auto;
 
       & > p {
