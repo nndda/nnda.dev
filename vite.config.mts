@@ -1,4 +1,4 @@
-import { relative, resolve } from 'path';
+import { join, relative, resolve } from 'path';
 import type { UserConfig } from 'vite';
 
 import tsconfig from "./tsconfig.json" with {type: "json"};
@@ -41,13 +41,22 @@ function abs(path: string) {
   return resolve(import.meta.dirname, path);
 }
 
-const root = abs("./src/pages/");
+const
+  root = abs("./src/pages/")
+, hbsRe = /\.hbs$/
+, blogPages: Record<string, string> = Array.from(
+    ( new Bun.Glob("**/*/index.hbs") ).scanSync(
+      resolve(root, "./blog/")
+    )
+  ).reduce((prev, path,) => {
+    return {
+      ...prev,
+      [path.replace(hbsRe, "")]: join("./blog/", path.replace(hbsRe, ".html")),
+    };
+  }, {} as typeof blogPages )
+;
 
 console.log("Targetting", process.env.NODE_ENV);
-
-if (process.env.NODE_ENV === "production") {
-
-}
 
 export default {
   root,
@@ -56,6 +65,8 @@ export default {
   input: {
     main: "./index.html",
     "404": "./404.html",
+
+    ... blogPages,
   },
 
   build: {
