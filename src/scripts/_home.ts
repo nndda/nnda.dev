@@ -1,13 +1,81 @@
-import { importLazySections, initIcons } from "@runtime";
+import { importLazySections, initIcons, loadCSS, type SectionData } from "@runtime";
 
 const
   d = document
 , home = d.getElementById("home")!
 ;
 
+import styleBlog from "@/sections/blog/index.lazy.scss?url";
+import styleProjects from "@/sections/projects/index.lazy.scss?url";
+import styleIllustrations from "@/sections/illustrations/index.lazy.scss?url";
+import styleLinks from "@/sections/links/index.lazy.scss?url";
+import styleFooter from "@/sections/footer/index.lazy.scss?url";
+
+const
+  sections = {
+
+    blog: [
+      () => import("@/sections/blog/"),
+      styleBlog,
+    ],
+
+    projects: [
+      () => import("@/sections/projects/"),
+      styleProjects,
+    ],
+
+    illustrations: [
+      () => import("@/sections/illustrations/"),
+      styleIllustrations,
+    ],
+
+    links: [
+      () => import("@/sections/links/"),
+      styleLinks,
+    ],
+
+    footer: [
+      () => import("@/sections/footer/"),
+      styleFooter,
+    ],
+
+  } as SectionData
+
+, sectionTarget = document.location.hash.slice(1)
+;
+
+if (sectionTarget in sections) {
+  const
+    [ mod, cssURL ] = sections[sectionTarget]
+  , section = d.getElementById(sectionTarget)!
+  ;
+
+  scrollTo({
+    behavior: "smooth",
+    top: section.offsetTop,
+  });
+
+  await loadCSS(cssURL);
+  const { default: init } = await mod();
+  init(d, section);
+
+  delete sections[sectionTarget];
+
+  // if (window.location.search === "?/") {
+  //   for (const id in sections) {
+  //     if (id !== "footer") {
+  //       delete sections[id];
+  //       d.getElementById(id)?.remove();
+  //     }
+  //   }
+  // }
+}
+
 (await import("./main")).default(d);
 
 initIcons((await import("./build/icons/home")).default, home);
+
+importLazySections(sections);
 
 const
   illustContStyle = (home.querySelector(".illust-cont > img") as HTMLElement).style
@@ -40,43 +108,8 @@ scrollEv();
 addEventListener("resize", resizeEv, passiveEvOpt);
 addEventListener("scroll", scrollEv, passiveEvOpt);
 
-import styleBlog from "@/sections/blog/index.lazy.scss?url";
-import styleProjects from "@/sections/projects/index.lazy.scss?url";
-import styleIllustrations from "@/sections/illustrations/index.lazy.scss?url";
-import styleLinks from "@/sections/links/index.lazy.scss?url";
-import styleFooter from "@/sections/footer/index.lazy.scss?url";
-
-importLazySections({
-
-  "blog": [
-    () => import("@/sections/blog/"),
-    styleBlog,
-  ],
-
-  "projects": [
-    () => import("@/sections/projects/"),
-    styleProjects,
-  ],
-
-  "illustrations": [
-    () => import("@/sections/illustrations/"),
-    styleIllustrations,
-  ],
-
-  "links": [
-    () => import("@/sections/links/"),
-    styleLinks,
-  ],
-
-  "footer": [
-    () => import("@/sections/footer/"),
-    styleFooter,
-  ],
-
-});
-
 const
-  sections: Record<string, {
+  sectionsScrollspy: Record<string, {
     el: HTMLElement,
     on: Function,
     off: Function,
@@ -93,21 +126,20 @@ for (const id of [
 ]) {
   const
     a = navbarEl.querySelector(`a[href="/#${id}"]`)!.classList
-  , el = d.getElementById(id)!
   ;
 
-  sections[id] = {
-    el,
+  sectionsScrollspy[id] = {
+    el: d.getElementById(id)!,
 
-    on: () => a.add(active),
-    off: () => a.remove(active),
+    on() { a.add(active) },
+    off() { a.remove(active) },
   };
 }
 
 const
   scrollspyObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      const section = sections[entry.target.id];
+      const section = sectionsScrollspy[entry.target.id];
 
       if (entry.isIntersecting) {
         section.on();
@@ -120,6 +152,6 @@ const
   })
 ;
 
-for (const id in sections) {
-  scrollspyObserver.observe(sections[id].el);
+for (const id in sectionsScrollspy) {
+  scrollspyObserver.observe(sectionsScrollspy[id].el);
 }
