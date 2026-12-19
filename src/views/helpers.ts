@@ -91,4 +91,9 @@ export default {
       <img src="${src}" width="${dimensions.width}" height="${dimensions.height}" loading="lazy" alt="${alt}">
     `);
   },
+
+  // bruh
+  lt(val: any, num: number) {
+    return val < num;
+  },
 }
