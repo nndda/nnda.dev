@@ -33,8 +33,8 @@ interface RuntimeBlogData {
 const runtimeBlogData: RuntimeBlogData[] = [];
 function generateRuntimeBlogData() {
   runtimeBlogData.sort((a, b) => {
-    return new Date(b.date).getTime() -
-           new Date(a.date).getTime()
+    return new Date(a.date).getTime() -
+           new Date(b.date).getTime()
   });
   FS.write.text(
     resolve(scriptDir, "blog.json"),

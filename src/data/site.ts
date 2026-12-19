@@ -147,7 +147,13 @@ const DATA: () => Promise<SiteData> = async () => { return _.merge({
     projects: dataProjects,
   },
 
+  blog: blogData,
+
 }, FS.exists(siteExtPath) ? (await import(siteExtPath)).default : {} );};
+
+// ============================================================================
+
+import blogData from "../views/blog.json";
 
 // ============================================================================
 
