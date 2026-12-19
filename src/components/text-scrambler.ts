@@ -143,7 +143,7 @@ export default function (
 
   function run(): void {
     setText(phrases[counter]).then(() => {
-      timer = setTimeout(run, Math.random() * 700 + 1200);
+      timer = setTimeout(run, Math.random() * 1500 + 1600);
     });
 
     counter = (counter + 1) % phrases.length;
