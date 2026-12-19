@@ -1,6 +1,6 @@
 // Load and populate lazy-loaded icons
 export function initIcons(
-  iconSets: Record<string, [ string, string ]>,
+  iconSets: Record<string, string[]>,
   element: HTMLElement | Document = document,
 ) {
   for (const iconEl of element.querySelectorAll("svg[data-i]:not(.loaded)")) {
@@ -53,15 +53,19 @@ export function observe(
   return observer.observe.bind(observer);
 }
 
-type SectionInit = (
+export type SectionInit = (
   d: Document,
   el: HTMLElement,
 ) => void;
 
-export function importLazySections(sections: Record<string, [
-  () => Promise<{ default: SectionInit }>,
-  string,
-]>): void {
+export interface SectionData {
+  [id: string]: [
+    () => Promise<{ default: SectionInit }>,
+    string,
+  ],
+}
+
+export function importLazySections(sections: SectionData): void {
 
   const
 
