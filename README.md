@@ -1,6 +1,6 @@
-# ウェブサイト
+# `nnda.dev`
 
-My personal static site. (Almost) vanilla, framework-free, modular, &amp; backend-less. Bundled with <code><img height="12" width="12" src="https://cdn.simpleicons.org/webpack" alt=""/> webpack</code>, deployed on (and designed for) <code><img height="12" width="12" src="https://cdn.simpleicons.org/cloudflarepages" alt=""/> Cloudflare Pages</code>, made with ❤, sweats, &amp; tears.
+My personal static site. (Almost) vanilla, framework-free, modular, &amp; backend-less. Bundled with <code><img height="12" width="12" src="https://cdn.simpleicons.org/vite" alt=""/> vite</code>, deployed on (and designed for) <code><img height="12" width="12" src="https://cdn.simpleicons.org/cloudflarepages" alt=""/> Cloudflare Pages</code>, made with ❤, sweats, &amp; tears.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/bun/d6dce2">
@@ -11,8 +11,8 @@ My personal static site. (Almost) vanilla, framework-free, modular, &amp; backen
   <img alt="" height="24" width="24" src="https://cdn.simpleicons.org/python/1f2328">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/webpack/d6dce2">
-  <img alt="" height="24" width="24" src="https://cdn.simpleicons.org/webpack/1f2328">
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/vite/d6dce2">
+  <img alt="" height="24" width="24" src="https://cdn.simpleicons.org/vite/1f2328">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/typescript/d6dce2">
@@ -34,10 +34,6 @@ My personal static site. (Almost) vanilla, framework-free, modular, &amp; backen
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/cloudflareworkers/d6dce2">
   <img alt="" height="24" width="24" src="https://cdn.simpleicons.org/cloudflareworkers/1f2328">
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/githubactions/d6dce2">
-  <img alt="" height="24" width="24" src="https://cdn.simpleicons.org/githubactions/1f2328">
 </picture>
 
 ## Features
