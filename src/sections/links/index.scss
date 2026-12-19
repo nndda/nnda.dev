@@ -1,6 +1,7 @@
 @use "@styles/variables" as *;
 
 @use "./index.var.scss" as links;
+@use "./index.desktop.scss" as desktop;
 
 #links {
   background: $background;
@@ -13,20 +14,15 @@
   & > .section-inner {
     & > ul {
       display: grid;
-      grid-template-columns: 50% 50%;
       gap: 1.5em;
       padding-bottom: 1.5em;
 
-      & > li {
-        &:is(.link-1, .link-2, .link-3, .link-4) {
-          & > ul {
-            min-height: 152px;
-          }
-        }
-      }
-
       & > li:is(:first-child, :last-child) {
-        grid-column: span 2;
+        margin-inline: -$section-inner-padding-inline + -$section-padding-inline;
+        border-right-width: 0;
+
+        border-left-width: 0;
+        border-radius: 0;
       }
     }
   }
@@ -88,6 +84,7 @@
 }
 
 .link-item {
+  flex-basis: 100%;
   min-width: 4em + $card-padding * 2;
   // Precalc to avoid CLS
   min-height: links.$icon-size + links.$item-gap + $card-padding * 2;
@@ -98,11 +95,9 @@
   , scale .5s ease
   ;
 
-  &.main {
-    flex-basis: calc(50% - 1em);
-  }
-
   &.skeleton {
     scale: .96;
   }
 }
+
+@include desktop.style;

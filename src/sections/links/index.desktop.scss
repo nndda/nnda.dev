@@ -1,0 +1,39 @@
+@use "@styles/variables" as *;
+
+@mixin style {
+@media (width >= 700px) {
+  #links {
+    & > .section-inner {
+      & > ul {
+        grid-template-columns: 50% 50%;
+
+        & > li {
+          &:is(.link-1, .link-2, .link-3, .link-4) {
+            & > ul {
+              min-height: 152px;
+            }
+          }
+        }
+
+        & > li:is(:first-child, :last-child) {
+          grid-column: span 2;
+          margin-inline: revert;
+          border-right-width: 1px;
+
+          border-left-width: 1px;
+          border-radius: $card-br-radius;
+        }
+      }
+    }
+  }
+
+  .link-item {
+    flex-basis: auto;
+
+    &.main {
+      flex-basis: calc(50% - 1em);
+    }
+  }
+
+}
+}
