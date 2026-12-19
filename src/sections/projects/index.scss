@@ -5,6 +5,7 @@
 @use "./index.mobile.scss" as mobile;
 
 #projects {
+  padding-top: 5em;
   background: $background;
   @include shadow-black;
 

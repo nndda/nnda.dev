@@ -15,4 +15,12 @@
     }
 
   }
+
+  @media (width < 1150px) {
+    #projects {
+      & .heading-left-sticky {
+        text-align: center;
+      }
+    }
+  }
 }

@@ -52,7 +52,7 @@
   position: absolute;
   top: 0;
   padding: .8em;
-  margin-top: 0;
+  margin: 0;
 
   // background: inherit;
 
@@ -207,7 +207,13 @@
 }
 @media (width < 1150px) {
   .heading-left-sticky {
-    display: none;
+    position: relative;
+    overflow: clip;
+    white-space: nowrap;
+
+    &::before {
+      display: none;
+    }
   }
 }
 
