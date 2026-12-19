@@ -95,6 +95,10 @@ const DATA: () => Promise<SiteData> = async () => { return _.merge({
         url: "#illustrations",
       },
       {
+        name: "Links",
+        url: "#links",
+      },
+      {
         name: "Shop",
         icon: "basket-shopping",
         url: "/shop/",
