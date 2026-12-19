@@ -93,9 +93,7 @@ export default function (_d: Document, section: HTMLElement) {
 
   for (const el of projEls) {
     setTimeout(() => {
-      requestAnimationFrame(() => {
-        el.classList.add("loaded");
-      });
+      el.classList.add("loaded");
     }, 150 + Math.random() * 320);
   }
 
