@@ -74,11 +74,11 @@ export default {
         entryFileNames: "[hash:6].js",
 
         assetFileNames(assets): string {
-          if (assets.originalFileNames.length > 0) {
-            if (assets.originalFileNames[0].endsWith(".woff2")) {
-              return "fonts/[hash:6][extname]";
-            }
-          }
+          // if (assets.originalFileNames.length > 0) {
+          //   if (assets.originalFileNames[0].endsWith(".woff2")) {
+          //     return "fonts/[hash:6][extname]";
+          //   }
+          // }
 
           return "[hash:6][extname]";
         },
