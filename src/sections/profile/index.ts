@@ -20,6 +20,6 @@ updateClock();
 setInterval(updateClock, 1e3);
 
 initAnim(
-  document.getElementById("profile")!,
+  section,
   window.matchMedia("media (width >= 700px) and (height >= 920px)").matches ? "-210px 0px" : "0px 0px",
 );

@@ -1,10 +1,8 @@
-import { importLazySections, initIcons, loadCSS } from "./runtime";
+import { importLazySections, initIcons } from "./runtime";
 
 // const d = document;
 
 (await import("./main")).default(document);
-// import init from "./main";
-// init(d);
 
 import styleFooter from "@/sections/footer/index.lazy.scss?url";
 
