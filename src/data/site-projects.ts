@@ -1,6 +1,6 @@
 import { buildSvg } from "@runtime";
 const
-  iconsRaw = (await import("../scripts/build/icons/projects")).default
+  iconsRaw = (await import("@/scripts/build/icons/projects")).default
 , icons = {} as PrecompiledIcons
 ;
 
@@ -10,7 +10,7 @@ for (const icon in iconsRaw) {
   icons[icon] = buildSvg(iconsRaw[icon], 16, 16);
 }
 
-import type { ProjectItem } from "../scripts/sections/projects";
+import type { ProjectItem } from "@/sections/projects";
 
 export default [
   {
@@ -28,7 +28,7 @@ export default [
       {
         type: "link",
         icon: "book-bookmark",
-        url: "https://nnda.dev/",
+        url: "https://theatre.nnda.dev/",
         text: "Documentation",
       },
       {
@@ -51,7 +51,7 @@ export default [
     ],
     category: "Web Project",
     platform: "Web",
-    description: "Catalogue of<b>CSS UI components,</b>tweaks, and resources tailored specifically for" + icons["itch"] + "itch.io pages.",
+    description: "Catalogue of <b>CSS UI components,</b> tweaks, and resources tailored specifically for" + icons["itch"] + "itch.io pages.",
     menu: [
       {
         type: "link",
@@ -79,6 +79,27 @@ export default [
     description: "Image obfuscation library for the web."
   },
   {
+    name: "<code>nnda.itch.io</code>",
+    id: "nnda-itch-io",
+    url: "https://github.com/nndda/itchio-profile",
+    tags: [
+      "Front-end",
+    ],
+    category: "Web Project",
+    platform: "Web",
+    description: "HTML & CSS source code and build pipelines for my itch.io profile page's content."
+  },
+  {
+    name: "With ♥︎, by human",
+    id: "by-human",
+    url: "https://nnda.itch.io/by-human",
+    platform: "Web",
+    description: "Animated CC0 badges for games, arts, and other works made with ♥︎, by human :)",
+    tags: [
+      "Assets",
+    ],
+  },
+  {
     name: "<code>nnda.dev</code>",
     id: "nndadev",
     url: "/",
@@ -88,16 +109,6 @@ export default [
     category: "Web Project",
     platform: "Web",
     description: "This website that you're looking at"
-  },
-  {
-    name: "<code>nnda.itch.io</code>",
-    url: "https://github.com/nndda/itchio-profile",
-    tags: [
-      "Front-end",
-    ],
-    category: "Web Project",
-    platform: "Web",
-    description: "HTML & CSS source code and build pipelines for my itch.io profile page's content."
   },
   {
     name: "...and more!",

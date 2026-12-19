@@ -6,12 +6,28 @@
   <div class="section-inner">
     <ul class="project-items">
       {{#each data.projects }}
-        {{#if this.id}}
-          <li class="project card" data-name="{{this.id}}"></li>
-        {{else}}
-          <li class="project card" data-name="{{this.name}}"></li>
+        {{#if (lt @index 2)}}
+          {{#if this.id}}
+            <li class="project card" data-name="{{this.id}}"></li>
+          {{else}}
+            <li class="project card" data-name="{{this.name}}"></li>
+          {{/if}}
         {{/if}}
       {{/each}}
     </ul>
+
+    <div class="flex-carousel">
+      <ul class="project-items">
+        {{#each data.projects }}
+          {{#unless (lt @index 2)}}
+            {{#if this.id}}
+              <li class="project card" data-name="{{this.id}}"></li>
+            {{else}}
+              <li class="project card" data-name="{{this.name}}"></li>
+            {{/if}}
+          {{/unless}}
+        {{/each}}
+      </ul>
+    </div>
   </div>
 </section>
