@@ -153,7 +153,7 @@ const DATA: () => Promise<SiteData> = async () => { return _.merge({
 
 // ============================================================================
 
-import blogData from "@/views/blog.json";
+import blogData from "@/blog/data.json";
 
 // ============================================================================
 

@@ -23,25 +23,6 @@ const
 
 let data = await (await import("../data/site")).default();
 
-interface RuntimeBlogData {
-  title: string,
-  desc: string,
-  date: string,
-  href: string,
-  tags: string[],
-}
-const runtimeBlogData: RuntimeBlogData[] = [];
-function generateRuntimeBlogData() {
-  runtimeBlogData.sort((a, b) => {
-    return new Date(a.date).getTime() -
-           new Date(b.date).getTime()
-  });
-  FS.write.text(
-    resolve(scriptDir, "blog.json"),
-    JSON.stringify(runtimeBlogData),
-  );
-}
-
 function getBlogTemplateStr() {
   return FS.read.text(resolve(pagesDir, "./blog/template.hbs"));
 }
@@ -58,17 +39,6 @@ async function compile(
     ;
 
     if (isBlog) {
-      const blogData = fmData.data.blog;
-      blogData.date = Intl.DateTimeFormat("en", { dateStyle: "medium", }).format(new Date(blogData.date));
-
-      runtimeBlogData.push({
-        title: blogData.title as string,
-        desc: blogData.desc as string,
-        date: blogData.date as string,
-        tags: (blogData.tags as string[]).slice(0, 2),
-        href: dataExt.currentPath[dataExt.currentPath.length - 1].href,
-      });
-
       hb.registerPartial("blogcontent", fmData.content);
     }
 
@@ -91,7 +61,7 @@ async function compile(
 }
 
 async function compileAll() {
-  runtimeBlogData.length = 0;
+  await import("@/blog/");
 
   for (const page in pagesTracked) {
     const compiled = await compile(
@@ -107,8 +77,6 @@ async function compileAll() {
       );
     }
   }
-
-  generateRuntimeBlogData();
 }
 
 async function registerHelpers() {

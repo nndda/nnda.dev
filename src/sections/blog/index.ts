@@ -1,5 +1,5 @@
 export default function (_d: Document, section: HTMLElement) {
-  import("@/views/blog.json").then(({ default: blogs, }) => {
+  import("@/blog/data.json").then(({ default: blogs, }) => {
     for (const blogItem of section.querySelectorAll("li")) {
       const { title, desc, date, tags, href } = blogs.pop()!;
 
