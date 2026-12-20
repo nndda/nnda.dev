@@ -32,14 +32,14 @@ export function pathify(path: string) {
   return (isIndex ? path.replace(/index$/, htmlOrNah) : path)
     .split("/")
     .filter(n => n)
-    .map((pathPart, i) => {
+    .map((pathPart, i, a) => {
       const
         pathRel = path
           .split(sep)
           .splice(0, i + 1)
           .join(sep)
 
-      , present = FS.exists(resolve(
+      , present = ( a.length - 1 === i ) || FS.exists(resolve(
           pagesDir,
           pathRel + (
             isIndex
