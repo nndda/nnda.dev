@@ -2,8 +2,10 @@ import { resolve, basename, dirname } from "path";
 import fs from "fs";
 
 export const
+  root = resolve(dirname(import.meta.file))
+, rootSrc = resolve(root, "./src/")
 
-  Path = {
+, Path = {
 
     abs( ...paths: string[] ) {
       return resolve(root, ...paths);
@@ -71,6 +73,4 @@ export const
 
   }
 
-, root = resolve(import.meta.dir, "../")
-, rootSrc = Path.abs("./src/")
 ;
