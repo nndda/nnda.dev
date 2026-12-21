@@ -86,7 +86,6 @@ export default function (_d: Document, section: HTMLElement) {
        )
       ;
 
-    el.setAttribute("data-name", data[__ID__] ?? data[__NAME__]);
     el.innerHTML = html;
 
   }

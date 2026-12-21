@@ -7,7 +7,7 @@
     <ul class="project-items">
       {{#each data.projects }}
         {{#if (lt @index 2)}}
-          <li class="project card"></li>
+          <li class="project card" data-name="{{this.[__NAME__]}}"></li>
         {{/if}}
       {{/each}}
     </ul>
