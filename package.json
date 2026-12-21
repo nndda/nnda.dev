@@ -14,9 +14,10 @@
   "scripts": {
     "audit": "bun audit",
     "dev": "bun run start",
-    "dev:vite": "bunx --bun vite --config ./vite.config.mts",
-    "start": "bun build:data && bun build:pages && concurrently 'bun dev:vite' 'bun run watch:data'",
-    "build": "bun fetch:gh && bun fetch:ext && bun build:data && bun build:pages && bunx --bun vite build --config ./vite.config.mts",
+    "dev:vite": "bun build:const && bunx --bun vite --config ./vite.config.mts",
+    "start": "bun build:const && bun build:data && bun build:pages && concurrently 'bun dev:vite' 'bun run watch:data'",
+    "build": "bun build:const && bun fetch:gh && bun fetch:ext && bun build:data && bun build:pages && bunx --bun vite build --config ./vite.config.mts",
+    "build:const": "bun --bun run ./src/const/index.ts",
     "build:data": "bun --bun run ./src/scripts/build/index.ts",
     "build:pages": "bun --bun run ./src/blog/index.ts && bun --bun run ./src/views/index.ts",
     "build:icons": "bun --bun run ./src/scripts/build/icons.ts",
@@ -39,7 +40,7 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
-    "@swc/html": "^1.16.31",
+    "@swc/html": "^1.16.32",
     "@types/bun": "^1.5.0",
     "@types/lodash": "^4.17.28",
     "@types/node": "^26.6.12",
@@ -61,9 +62,9 @@
     "stylelint-config-standard-scss": "^18.0.0",
     "stylelint-order": "^9.0.0",
     "typescript": "^7.1.2",
-    "typescript-eslint": "^8.76.0",
-    "vite": "^8.4.4",
-    "wrangler": "^4.176.0"
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "wrangler": "^4.176.2"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
