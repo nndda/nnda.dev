@@ -83,11 +83,20 @@ async function registerHelpers() {
   hb.registerHelper((await import("./helpers")).default);
 }
 
+import { enums } from "../const/";
+
 function registerPartials() {
   const partials = getHandlebarsFiles(partialsDir);
 
   for (const partial in partials) {
-    hb.registerPartial(partial, FS.read.text(partials[partial]));
+    // heavens forgive me
+    let src = FS.read.text(partials[partial]);
+
+    for (const n in enums) {
+      src = src.replaceAll(n, `${enums[n]}`);
+    }
+
+    hb.registerPartial(partial, src);
   }
 }
 
