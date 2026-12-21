@@ -1,6 +1,6 @@
 // 'src' path relatives to ./src
 
-import type { IllustrationGallery } from "../../scripts/sections/illustrations";
+import type { IllustrationGallery } from "../../sections/illustrations";
 
 const DATA = async (): Promise<{ illustrations: IllustrationGallery[]; }> => { return _.merge({
   illustrations: [
