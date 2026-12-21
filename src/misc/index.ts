@@ -1,4 +1,4 @@
-import { FS, Path } from "@dev/util";
+import { FS, Path } from "../../dev/util";
 
 const
   headersRaw = FS.read.text(Path.abs("./src/misc/_headers"))
