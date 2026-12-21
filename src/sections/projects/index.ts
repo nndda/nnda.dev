@@ -5,34 +5,33 @@ import textScrambler from "@/components/text-scrambler";
 const icons = (await import("@/scripts/build/icons/projects")).default;
 
 export interface ProjectItem {
-  name: string,
-  id?: string,
-  logo?: string,
-  url: string,
-  description: string,
-  tags: string[],
-  category?: string,
-  platform?: string,
-  classes?: string,
-  xtraHTML?: string,
-  // size?: "large" | "medium",
+  [__NAME__]: string,
+  [__ID__]?: string,
+  [__LOGO__]?: string,
+  [__URL__]: string,
+  [__DESCRIPTION__]: string,
+  [__TAGS__]: string[],
+  [__CATEGORY__]?: string,
+  [__PLATFORM__]?: string,
+  [__CLASSES__]?: string,
+  [__XTRAHTML__]?: string,
 
-  menu?: (
+  [__MENU__]?: (
     ProjectMenuItemLink |
     ProjectMenuWordCarousel
   )[],
 }
 
 export interface ProjectMenuItemLink {
-  type: "link",
-  icon: string,
-  url: string,
-  text: string,
+  [__TYPE__]: "link",
+  [__ICON__]: string,
+  [__URL__]: string,
+  [__TEXT__]: string,
 }
 
 export interface ProjectMenuWordCarousel {
-  type: "word-carousel",
-  items: string[],
+  [__TYPE__]: "word-carousel",
+  [__ITEMS__]: string[],
 }
 
 export default function (_d: Document, section: HTMLElement) {
@@ -49,33 +48,33 @@ export default function (_d: Document, section: HTMLElement) {
     , html = `${[
       ]}<h2 class="project-title">${[
 
-        ]}<a href="${data.url}" ${data.url.startsWith("https://") ? `target="_blank"` : ""} rel="noopener noreferrer" referrerpolicy="origin">${
+        ]}<a href="${data[__URL__]}" ${data[__URL__].startsWith("https://") ? `target="_blank"` : ""} rel="noopener noreferrer" referrerpolicy="origin">${
             (
-              data.logo ? `<img width="40" height="40" src="${data.logo}">` : ""
-            ) + data.name + headingIcon
+              data[__LOGO__] ? `<img width="40" height="40" src="${data[__LOGO__]}">` : ""
+            ) + data[__NAME__] + headingIcon
         }</a>${[
 
       ]}</h2>${[
 
         ]}<ul class="labels-container nostyle">${
-            data.tags.map((val: string) => {
+            data[__TAGS__].map((val: string) => {
               return `<li class="label ${val}">${val}</li>`;
             }).join("")
         }</ul>${[
 
-        ]}<p>${data.description}</p>` + (
-        data.menu ? `<ul class="project-menu nostyle">${
-          data.menu.map(item => {
+        ]}<p>${data[__DESCRIPTION__]}</p>` + (
+        data[__MENU__] ? `<ul class="project-menu nostyle">${
+          data[__MENU__].map(item => {
             return "<li>" + (
 
-                item.type === "link"
+                item[__TYPE__] === "link"
               ? (
-                  `<a href=${item.url} target="_blank" rel="noopener noreferrer" referrerpolicy="origin" class="${item.text ? "icon-text" : "icon-only"}">` + buildSvg(icons[item.icon], 24, 24) + (item.text || "") + `</a>`
+                  `<a href=${item[__URL__]} target="_blank" rel="noopener noreferrer" referrerpolicy="origin" class="${item[__TEXT__] ? "icon-text" : "icon-only"}">` + buildSvg(icons[item[__ICON__]], 24, 24) + (item[__TEXT__] || "") + `</a>`
                 )
 
-              : item.type === "word-carousel"
+              : item[__TYPE__] === "word-carousel"
               ? (
-                  `<ul class="word-carousel nostyle">` + item.items.map(n => {
+                  `<ul class="word-carousel nostyle">` + item[__ITEMS__].map(n => {
                     return `<li class="icon-text">` + n + "</li>";
                   }).join("") + "</ul>"
                 )
@@ -87,6 +86,7 @@ export default function (_d: Document, section: HTMLElement) {
        )
       ;
 
+    el.setAttribute("data-name", data[__ID__] ?? data[__NAME__]);
     el.innerHTML = html;
 
   }

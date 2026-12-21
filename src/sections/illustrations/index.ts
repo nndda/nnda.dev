@@ -2,16 +2,19 @@ import textScrambler from "@/components/text-scrambler";
 import illustrationsHomeData from "@/data/illustrations/out/home";
 
 export interface IllustrationItem {
-  title: string,
-  chr: string[],
-  src: string,
-  w: number,
-  h: number,
+  [__TITLE__]: string,
+  [__CHR__]: string[],
+  [__SRC__]: string,
+  [__W__]: number,
+  [__H__]: number,
 }
 
 export interface IllustrationGallery {
-  type: "landscape" | "portrait",
-  items: IllustrationItem[],
+  [__TYPE__]:
+    typeof __LANDSCAPE__
+  | typeof __PORTRAIT__
+  ,
+  [__ITEMS__]: IllustrationItem[],
 }
 
 export default function (_d: Document, section: HTMLElement) {

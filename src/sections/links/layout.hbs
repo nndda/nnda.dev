@@ -16,18 +16,18 @@
       {{#each data.links}}
         <li class="links-group link-{{@index}}">
           <h2>
-            {{#if this.icon}}
-              {{{icon this.icon 22 26 }}}
+            {{#if this.[__ICON__]}}
+              {{{icon this.[__ICON__] 22 26 }}}
             {{/if}}
 
-            {{{this.group}}}
+            {{{this.[__GROUP__]}}}
           </h2>
           <p>
-            {{{this.desc}}}
+            {{{this.[__DESCIPTION__]}}}
           </p>
           <ul>
-            {{#each this.links}}
-              {{#if this.main}}
+            {{#each this.[__LINKS__]}}
+              {{#if this.[__MAIN__]}}
                 <li class="skeleton link-item card main"></li>
               {{else}}
                 <li class="skeleton link-item card"></li>

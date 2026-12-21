@@ -10,22 +10,22 @@
 
     <ul class="illust-items">
       {{#each data.illusts.home }}
-        <li class="flex-carousel {{this.type}}">
+        <li class="flex-carousel {{ this.[__TYPE__] }}">
           <ul class="flex-carousel-inner">
-            {{#each this.items }}
+            {{#each this.[__ITEMS__]}}
               <li class="illust">
                 <figure>
                   <div class="img">
-                    <img {{ imgSize this.src }} loading="lazy" alt="">
+                    <img {{ imgSize this.[__SRC__] }} loading="lazy" alt="">
                   </div>
 
                   <figcaption>
                     <ul class="chr">
-                      {{#each this.chr}}
+                      {{#each this.[__CHR__]}}
                         <li class="label" data-chr="{{{this}}}">{{{this}}}</li>
                       {{/each}}
                     </ul>
-                    {{{this.title}}}
+                    {{{this.[__TITLE__]}}}
                   </figcaption>
                 </figure>
               </li>

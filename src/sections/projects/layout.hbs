@@ -7,11 +7,7 @@
     <ul class="project-items">
       {{#each data.projects }}
         {{#if (lt @index 2)}}
-          {{#if this.id}}
-            <li class="project card" data-name="{{this.id}}"></li>
-          {{else}}
-            <li class="project card" data-name="{{this.name}}"></li>
-          {{/if}}
+          <li class="project card"></li>
         {{/if}}
       {{/each}}
     </ul>
@@ -20,11 +16,7 @@
       <ul class="project-items">
         {{#each data.projects }}
           {{#unless (lt @index 2)}}
-            {{#if this.id}}
-              <li class="project card" data-name="{{this.id}}"></li>
-            {{else}}
-              <li class="project card" data-name="{{this.name}}"></li>
-            {{/if}}
+            <li class="project card"></li>
           {{/unless}}
         {{/each}}
       </ul>
