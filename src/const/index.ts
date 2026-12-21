@@ -5,13 +5,16 @@ import { FS, root } from "../../dev/util";
 const enumsArr = `
 
   NAME
+  TITLE
   ID
   TYPE
   ICON
   TEXT
   ITEMS
   LOGO
+  LINKS
   URL
+  USERNAME
   DESCRIPTION
   TAGS
   CATEGORY
@@ -19,6 +22,15 @@ const enumsArr = `
   CLASSES
   XTRAHTML
   MENU
+  GROUP
+  MAIN
+  INACTIVE
+  CHR
+  SRC
+  W
+  H
+  LANDSCAPE
+  PORTRAIT
 
   `
   .trim()
