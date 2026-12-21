@@ -3,6 +3,7 @@ import type { UserConfig } from 'vite';
 
 import tsconfig from "./tsconfig.json" with {type: "json"};
 import miscFiles from "./src/misc/";
+import { enums } from "./src/const/";
 
 const aliasObj = [
   ... Object
@@ -122,4 +123,9 @@ export default {
       }
     },
   ],
+
+  define: {
+    ... enums,
+  },
+
 } satisfies UserConfig;

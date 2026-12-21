@@ -12,6 +12,8 @@ src/scripts/build/icons/**/*.ts
 src/data/illustrations/out/**/*.ts
 !package.json
 !tsconfig*.json
+src/const/enum.d.ts
+/bunfig.toml
 
 # Proprietary configs, and assets
 !dev/config/**/*.json
