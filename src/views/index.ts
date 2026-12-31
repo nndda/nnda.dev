@@ -5,6 +5,17 @@ import { minify, type Options } from "@swc/html";
 import { pathify, filename, pagesDir, partialsDir, getHandlebarsFiles, scriptDir } from "./utils"
 import { FS, root } from "@dev/util";
 import frontmatter from "@/blog/frontmatter";
+import cssclasses from "@/const/css/class.map.json";
+
+const isprod = process.argv.includes("--production");
+
+console.log(
+  "Compiling Handlebars templates for",
+  isprod
+    ? "production"
+    : "development"
+  ,
+);
 
 const
   hb = Handlebars.create()
@@ -49,7 +60,28 @@ async function compile(
         ...data,
         ...dataExt,
       })
-    , minified = await minify(compiled, swcOpt)
+    ;
+
+    const
+      minified = await minify(
+        isprod
+          ? new HTMLRewriter()
+            .on("[class]", {
+              element(el) {
+                el.setAttribute("class",
+                  el.getAttribute("class")!
+                    .split(" ")
+                    .map(n => cssclasses[n])
+                    .join(" ")
+                  ,
+                );
+              },
+            }).transform(compiled)
+
+          : compiled
+        ,
+        swcOpt,
+      )
     ;
 
     if (isBlog) {
