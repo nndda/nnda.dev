@@ -1,5 +1,4 @@
 import { buildSvg } from "@runtime";
-
 import icons from "./build/icons/input";
 
 const
@@ -13,13 +12,13 @@ for (const i in icons) {
 export default function (d: Document) {
   // Checkbox
 
-  for (const el of d.querySelectorAll(".checkbox")) {
+  for (const el of d.querySelectorAll(_CSS[".checkbox"])) {
     const
       isRadio = el.querySelector("input")?.type === "radio"
     ;
 
-    el.querySelector(".checked")!.innerHTML = isRadio ? iconsCompiled["cirChk"] : iconsCompiled["sqChk"];
-    el.querySelector(".checked-not")!.innerHTML = isRadio ? iconsCompiled["cir"] : iconsCompiled["sq"];
+    el.querySelector(_CSS[".checked"])!.innerHTML = isRadio ? iconsCompiled["cirChk"] : iconsCompiled["sqChk"];
+    el.querySelector(_CSS[".checked-not"])!.innerHTML = isRadio ? iconsCompiled["cir"] : iconsCompiled["sq"];
   }
 }
 

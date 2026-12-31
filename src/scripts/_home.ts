@@ -78,7 +78,7 @@ initIcons((await import("./build/icons/home")).default, home);
 importLazySections(sections);
 
 const
-  illustContStyle = (home.querySelector(".illust-cont > img") as HTMLElement).style
+  illustContStyle = (home.querySelector(_CSS[".illust-cont"] + ">img") as HTMLElement).style
 , passiveEvOpt: AddEventListenerOptions = { passive: true, }
 ;
 
@@ -115,7 +115,7 @@ const
     off: Function,
   }> = {}
 
-, active = "active"
+, active = _CSS["active"]
 , navbarEl = d.getElementById("navbar")!
 ;
 

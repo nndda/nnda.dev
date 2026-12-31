@@ -1,9 +1,10 @@
 import { join, relative, resolve } from 'path';
 import type { UserConfig } from 'vite';
 
-import tsconfig from "./tsconfig.json" with {type: "json"};
-import miscFiles from "./src/misc/";
-import { enums } from "./src/const/";
+import tsconfig from "./tsconfig.json" with { type: "json" };
+import miscFiles from "./src/misc/index";
+import { enums } from "./src/const/index";
+import cssclassesraw from "./src/const/css/class.map.json";
 
 const aliasObj = [
   ... Object
@@ -44,6 +45,12 @@ function abs(path: string) {
 
 const
   root = abs("./src/pages/")
+, isprod = process.env.NODE_ENV === "production"
+
+, cssclasses = isprod ? cssclassesraw : Object
+  .keys(cssclassesraw)
+  .reduce((prev, n) => {return {...prev, [n]: n}}, { } as Record<string, string>)
+
 , hbsRe = /\.hbs$/
 , blogPages: Record<string, string> = Array.from(
     ( new Bun.Glob("**/*/index.hbs") ).scanSync(
@@ -55,6 +62,12 @@ const
       [path.replace(hbsRe, "")]: join("./blog/", path.replace(hbsRe, ".html")),
     };
   }, {} as typeof blogPages )
+
+, define = {
+    ... enums,
+    _CSS: cssclasses,
+  }
+
 ;
 
 console.log("Targetting", process.env.NODE_ENV);
@@ -129,12 +142,10 @@ export default {
             source,
           });
         }
-      }
+      },
     },
   ],
 
-  define: {
-    ... enums,
-  },
+  define,
 
 } satisfies UserConfig;

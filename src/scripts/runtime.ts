@@ -3,7 +3,7 @@ export function initIcons(
   iconSets: Record<string, string[]>,
   element: HTMLElement | Document = document,
 ) {
-  for (const iconEl of element.querySelectorAll("svg[data-i]:not(.loaded)")) {
+  for (const iconEl of element.querySelectorAll("svg[data-i]:not(" + _CSS[".loaded"] + ")")) {
     const
       iconId = iconEl.getAttribute("data-i")
     ;
@@ -21,7 +21,7 @@ export function initIcons(
       iconEl.innerHTML = `<path fill="currentColor" d="` + pathD + `"></path>`;
 
       requestAnimationFrame(() => {
-        iconEl.classList.add("loaded");
+        iconEl.classList.add(_CSS["loaded"]);
       });
     }
   }
@@ -105,12 +105,12 @@ export function initAnim(
   cb?: () => void,
 ) {
   const
-    animEls = element.querySelectorAll(".anim:not(.on)")
+    animEls = element.querySelectorAll(".anim:not(" + _CSS[".on"] + ")")
   ;
 
   function animCb(): void {
     for (const animEl of animEls) {
-      animEl.classList.add("on");
+      animEl.classList.add(_CSS["on"]);
     }
   }
 
@@ -166,11 +166,11 @@ export function hydrate(
 ) {
   requestAnimationFrame(() => {
     el.innerHTML = HTMLContent;
-    el.classList.remove("skeleton");
-    el.classList.add("postload-pop");
+    el.classList.remove(_CSS["skeleton"]);
+    el.classList.add(_CSS["postload-pop"]);
 
     setTimeout(() => {
-      el.classList.remove("postload-pop");
+      el.classList.remove(_CSS["postload-pop"]);
     }, 500);
   });
 }

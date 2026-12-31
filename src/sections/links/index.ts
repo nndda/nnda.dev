@@ -24,10 +24,10 @@ export interface LinkGroupItem {
 export default function (_d: Document, section: HTMLElement) {
 
   const
-    linkItems = section.querySelectorAll(".link-item") as NodeListOf<HTMLElement>
+    linkItems = section.querySelectorAll(_CSS[".link-item"]) as NodeListOf<HTMLElement>
   , linksHTMLStr: string[] = []
-  , iconSkull = buildSvg(icons["skull"], 24, 24, "inactive")
-  , iconLinks = buildSvg(icons["links"], 19, 19, "links")
+  , iconSkull = buildSvg(icons["skull"], 24, 24, _CSS["inactive"])
+  , iconLinks = buildSvg(icons["links"], 19, 19, _CSS["links"])
   ;
 
   let n = 0;
@@ -47,7 +47,7 @@ export default function (_d: Document, section: HTMLElement) {
         ]}<a href="https://${ link[__URL__] }" target="_blank" rel="me nofollow noopener noreferrer" referrerpolicy="no-referrer">${
             link[__ICON__]
               ? link[__ICON__] in icons
-                ? buildSvg(icons[link[__ICON__]], 19, 19, "links")
+                ? buildSvg(icons[link[__ICON__]], 19, 19, _CSS["links"])
                 : `<img src="${link[__ICON__]}" alt="" width="19" height="19">`
               : iconLinks
           }${[
@@ -79,7 +79,7 @@ export default function (_d: Document, section: HTMLElement) {
   }, 500);
 
   textScrambler(
-    section.querySelector(".jp") as HTMLElement,
+    section.querySelector(_CSS[".jp"]) as HTMLElement,
     "リンクス",
     "LINKS",
   );

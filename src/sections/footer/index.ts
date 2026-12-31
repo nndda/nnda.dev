@@ -52,9 +52,9 @@ export default function (d: Document, section: HTMLElement) {
   // , nextUpdateLabel: HTMLElement = d.getElementById("next-update-label")!
   // , nextUpdateDate = new Date(nextUpdateLabel.getAttribute("title")!)
 
-  , pkgAttrElCont: HTMLElement = section.querySelector(".packages .inner")!
+  , pkgAttrElCont: HTMLElement = section.querySelector(_CSS[".packages"] + " " + _CSS[".inner"])!
 
-  , pkgAttrHTMLStr = cached ? cached : attributionData
+  , pkgAttrHTMLStr = cached ?? attributionData
       .slice(attributionData[0] as unknown as number + 1)
       .map((pkg, id) => {
         if (id === attributionData[pkgAttrIdCurrent]) {

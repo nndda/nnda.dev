@@ -7,19 +7,19 @@ export default function (d: Document, headerEl: HTMLElement) {
   ;
 
   const collapseArea = d.createElement("div");
-  collapseArea.setAttribute("class", "hidden-o");
+  collapseArea.setAttribute("class", _CSS["hidden-o"]);
   collapseArea.id = "collapse-area";
 
   headerEl.insertAdjacentElement("afterend", collapseArea);
 
   mobileNavBtn.addEventListener("click", (): void => {
-    navbarClasses.add("toggled");
-    collapseArea.classList.remove("hidden-o");
+    navbarClasses.add(_CSS["toggled"]);
+    collapseArea.classList.remove(_CSS["hidden-o"]);
   });
 
   function closeMobileNavbar() {
-    navbarClasses!.remove("toggled");
-    collapseArea.classList.add("hidden-o");
+    navbarClasses!.remove(_CSS["toggled"]);
+    collapseArea.classList.add(_CSS["hidden-o"]);
   }
 
   collapseArea.addEventListener("click", closeMobileNavbar);

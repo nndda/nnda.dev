@@ -13,7 +13,7 @@ export default function (d: Document) {
 
     const
       headerClasses = headerEl.classList
-    , headerCollapseEl = d.querySelector(".header-collapse")
+    , headerCollapseEl = d.querySelector(_CSS[".header-collapse"])
     ;
 
     if (headerCollapseEl) {
@@ -21,7 +21,7 @@ export default function (d: Document) {
 
         const active = entry.intersectionRatio <= 0;
 
-        headerClasses.toggle("active", active);
+        headerClasses.toggle(_CSS["active"], active);
 
         if (backTopNotLoaded) {
           import("./components/back-to-top")
@@ -77,10 +77,10 @@ export default function (d: Document) {
     passive: true,
   };
 
-  for (const img of d.querySelectorAll("img.not-loaded") as NodeListOf<HTMLImageElement>) {
+  for (const img of d.querySelectorAll("img" + _CSS[".not-loaded"]) as NodeListOf<HTMLImageElement>) {
 
     function loadClass() {
-      img.classList.remove("not-loaded");
+      img.classList.remove(_CSS[".not-loaded"]);
     }
 
     if (img.complete) {

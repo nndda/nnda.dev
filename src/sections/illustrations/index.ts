@@ -25,7 +25,7 @@ export default function (_d: Document, section: HTMLElement) {
 
   for (let n = imgEls.length; 0 < n--;) {
     imgEls[n].addEventListener("load", () => {
-      imgEls[n].classList.add("loaded");
+      imgEls[n].classList.add(_CSS["loaded"]);
     }, {
       once: true,
       passive: true,
@@ -39,7 +39,7 @@ export default function (_d: Document, section: HTMLElement) {
   }
 
   textScrambler(
-    section.querySelector(".jp") as HTMLElement,
+    section.querySelector(_CSS[".jp"]) as HTMLElement,
     "イラスト",
     "ILLUSTRATIONS",
   );

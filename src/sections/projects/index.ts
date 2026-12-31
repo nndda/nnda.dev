@@ -37,7 +37,7 @@ export interface ProjectMenuWordCarousel {
 export default function (_d: Document, section: HTMLElement) {
 
   const
-    projEls = section.querySelectorAll(".project-items > li") as NodeListOf<HTMLLIElement>
+    projEls = section.querySelectorAll(_CSS[".project-items"] + ">li") as NodeListOf<HTMLLIElement>
   , headingIcon = buildSvg(icons["up-right-from-square"], 24, 24)
   ;
 
@@ -46,9 +46,13 @@ export default function (_d: Document, section: HTMLElement) {
       data = projectsData[n]
     , el = projEls[n]
     , html = `${[
-      ]}<h2 class="project-title">${[
+      ]}<h2 class="${_CSS["project-title"]}">${[
 
-        ]}<a href="${data[__URL__]}" ${data[__URL__].startsWith("https://") ? `target="_blank"` : ""} rel="noopener noreferrer" referrerpolicy="origin">${
+        ]}<a href="${data[__URL__]}" ${
+          data[__URL__].startsWith("https://")
+            ? `target="_blank"`
+            : ""
+        } rel="noopener noreferrer" referrerpolicy="origin">${
             (
               data[__LOGO__] ? `<img width="40" height="40" src="${data[__LOGO__]}">` : ""
             ) + data[__NAME__] + headingIcon
@@ -56,30 +60,31 @@ export default function (_d: Document, section: HTMLElement) {
 
       ]}</h2>${[
 
-        ]}<ul class="labels-container nostyle">${
+        ]}<ul class="${_CSS["labels-container"]}">${
             data[__TAGS__].map((val: string) => {
-              return `<li class="label ${val}">${val}</li>`;
+              return `<li class="${_CSS["label"]} ${val}">${val}</li>`;
             }).join("")
         }</ul>${[
 
         ]}<p>${data[__DESCRIPTION__]}</p>` + (
-        data[__MENU__] ? `<ul class="project-menu nostyle">${
+        data[__MENU__] ? `<ul class="${_CSS["project-menu"]}">${
           data[__MENU__].map(item => {
             return "<li>" + (
 
                 item[__TYPE__] === "link"
               ? (
-                  `<a href=${item[__URL__]} target="_blank" rel="noopener noreferrer" referrerpolicy="origin" class="${item[__TEXT__] ? "icon-text" : "icon-only"}">` + buildSvg(icons[item[__ICON__]], 24, 24) + (item[__TEXT__] || "") + `</a>`
+                  `<a href=${item[__URL__]} target="_blank" rel="noopener noreferrer" referrerpolicy="origin" class="${item[__TEXT__] ? _CSS["icon-text"] : _CSS["icon-only"]}">` + buildSvg(icons[item[__ICON__]], 24, 24) + (item[__TEXT__] || "") + `</a>`
                 )
 
               : item[__TYPE__] === "word-carousel"
               ? (
-                  `<ul class="word-carousel nostyle">` + item[__ITEMS__].map(n => {
-                    return `<li class="icon-text">` + n + "</li>";
+                  `<ul class="${_CSS["word-carousel"]}">` + item[__ITEMS__].map(n => {
+                    return `<li class="${_CSS["icon-text"]}">` + n + "</li>";
                   }).join("") + "</ul>"
                 )
 
               : ""
+
             ) + "</li>";
           }).join("")
         }</ul>` : ""
@@ -92,12 +97,12 @@ export default function (_d: Document, section: HTMLElement) {
 
   for (const el of projEls) {
     setTimeout(() => {
-      el.classList.add("loaded");
+      el.classList.add(_CSS["loaded"]);
     }, 150 + Math.random() * 320);
   }
 
   textScrambler(
-    section.querySelector(".jp") as HTMLElement,
+    section.querySelector(_CSS[".jp"]) as HTMLElement,
     "プロジェクト",
     "PROJECTS",
   );

@@ -6,7 +6,7 @@ export default function (_d: Document, section: HTMLElement) {
       blogItem.innerHTML = `${[
         ]}<h2><a href="${href}">${title}</a></h2>${[
         ]}<p>${desc}</p>${[
-        ]}<ul class="tags">${tags.map(tag => `<li class="label">`+ tag + `</li>`).join("")}</ul>${[
+        ]}<ul class="${_CSS["tags"]}">${tags.map(tag => `<li class="${_CSS["label"]}">`+ tag + `</li>`).join("")}</ul>${[
         ]}<time>${date}</time>${[
       ]}`;
     }
