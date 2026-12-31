@@ -76,6 +76,15 @@ export default {
     emptyOutDir: true,
     outDir: relative(root, abs("./dist/")),
 
+    minify: "terser",
+    terserOptions: {
+      compress: {
+        passes: 3,
+        hoist_props: true,
+        // hoist_vars: true,
+      },
+    },
+
     // reportCompressedSize: false,
 
     rolldownOptions: {
