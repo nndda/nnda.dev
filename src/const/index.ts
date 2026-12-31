@@ -1,42 +1,50 @@
 // god is dead
-import { dirname, resolve } from "path";
+import { resolve } from "path";
 import { FS, root } from "../../dev/util";
 
-const enumsArr = `
+function str2arr(val: string) {
+  return val
+    .trim()
+    .split("\n")
+    .map(n => n.trim())
+    .filter(Boolean)
+  ;
+}
 
-  NAME
-  TITLE
-  ID
-  TYPE
-  ICON
-  TEXT
-  ITEMS
-  LOGO
-  LINKS
-  URL
-  USERNAME
-  DESCRIPTION
-  TAGS
-  CATEGORY
-  PLATFORM
-  CLASSES
-  XTRAHTML
-  MENU
-  GROUP
-  MAIN
-  INACTIVE
-  CHR
-  SRC
-  W
-  H
-  LANDSCAPE
-  PORTRAIT
+const
+  enumsArr = str2arr(`
 
-  `
-  .trim()
-  .split("\n")
-  .map(n => `__${n.trim()}__`)
-  .filter(Boolean)
+    NAME
+    TITLE
+    ID
+    TYPE
+    ICON
+    TEXT
+    ITEMS
+    LOGO
+    LINKS
+    URL
+    USERNAME
+    DESCRIPTION
+    TAGS
+    CATEGORY
+    PLATFORM
+    CLASSES
+    XTRAHTML
+    MENU
+    GROUP
+    MAIN
+    INACTIVE
+    CHR
+    SRC
+    W
+    H
+    LANDSCAPE
+    PORTRAIT
+
+  `)
+  .map(n => `__${n}__`)
+
 ;
 
 FS.write.text(
