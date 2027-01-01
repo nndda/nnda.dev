@@ -21,7 +21,7 @@ const
   hb = Handlebars.create()
 , swcOpt: Options = {
     collapseBooleanAttributes: true,
-    collapseWhitespaces: "conservative",
+    collapseWhitespaces: "smart",
     minifyCss: true,
     minifyJs: true,
     minifyJson: true,
