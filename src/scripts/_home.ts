@@ -75,6 +75,10 @@ if (sectionTarget in sections) {
 
 initIcons((await import("./build/icons/home")).default, home);
 
+import("@/sections/profile/").then(({ default: i }) => {
+  i(d, d.getElementById("profile")!);
+});
+
 importLazySections(sections);
 
 const
