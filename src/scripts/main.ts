@@ -80,7 +80,7 @@ export default function (d: Document) {
   for (const img of d.querySelectorAll("img" + _CSS[".not-loaded"]) as NodeListOf<HTMLImageElement>) {
 
     function loadClass() {
-      img.classList.remove(_CSS[".not-loaded"]);
+      img.classList.remove(_CSS["not-loaded"]);
     }
 
     if (img.complete) {

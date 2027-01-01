@@ -73,7 +73,9 @@ if (sectionTarget in sections) {
 
 (await import("./main")).default(d);
 
-initIcons((await import("./build/icons/home")).default, home);
+import("./build/icons/home").then(({ default: i  }) => {
+  initIcons(i, home);
+});
 
 import("@/sections/profile/").then(({ default: i }) => {
   i(d, d.getElementById("profile")!);
@@ -119,7 +121,6 @@ const
     off: Function,
   }> = {}
 
-, active = _CSS["active"]
 , navbarEl = d.getElementById("navbar")!
 ;
 
@@ -135,8 +136,8 @@ for (const id of [
   sectionsScrollspy[id] = {
     el: d.getElementById(id)!,
 
-    on() { a.add(active) },
-    off() { a.remove(active) },
+    on() { a.add(_CSS["active"]) },
+    off() { a.remove(_CSS["active"]) },
   };
 }
 
