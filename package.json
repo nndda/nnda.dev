@@ -48,10 +48,10 @@
     "autoprefixer": "^10.7.1",
     "chokidar": "^6.0.1",
     "concurrently": "^10.1.0",
-    "cssnano": "^9.9.0",
+    "cssnano": "^10.3.0",
     "eslint": "^10.17.0",
     "feedsmith": "^3.1.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "handlebars": "^4.7.10",
     "image-size": "^2.4.0",
     "lefthook": "^2.3.3",
@@ -59,25 +59,26 @@
     "postcss": "^8.5.35",
     "postcss-load-config": "^6.0.1",
     "postcss-selector-parser": "^7.2.1",
-    "sass-embedded": "^2.2.0",
-    "stylelint": "^18.2.0",
+    "sass-embedded": "^2.3.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-recess-order": "^7.10.2",
     "stylelint-config-standard-scss": "^18.0.0",
     "stylelint-order": "^9.0.0",
     "terser": "^5.51.4",
     "typescript": "^7.1.2",
-    "typescript-eslint": "^8.77.0",
-    "vite": "^8.4.5",
-    "wrangler": "^4.176.2"
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-regular-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
-    "simple-icons": "^16.41.0"
+    "simple-icons": "^16.42.0"
   },
   "overrides": {
-    "minimatch": "^11.0.4"
+    "minimatch": "^11.0.4",
+    "ws": "^8.23.4"
   }
 }
