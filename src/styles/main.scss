@@ -25,31 +25,6 @@
 
 @use "sass:color";
 
-::selection{
-  color: $background;
-  background: $secondary;
-}
-
-body {
-  background: black;
-}
-
-svg {
-  box-sizing: content-box;
-  display: inline-block;
-  overflow: visible;
-  vertical-align: -0.125em;
-  fill: $text;
-
-  &:not([width]) {
-    width: 1em;
-  }
-
-  &:not([height]) {
-    height: 1em;
-  }
-}
-
 a {
   color: $text;
 

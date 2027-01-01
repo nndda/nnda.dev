@@ -4,6 +4,30 @@
 
 @use "@styles/variables" as *;
 
+::selection{
+  color: $background;
+  background: $secondary;
+}
+
+body {
+  background: black;
+}
+
+svg {
+  box-sizing: content-box;
+  display: inline-block;
+  vertical-align: -0.125em;
+  fill: $text;
+
+  &:not([width]) {
+    width: 1em;
+  }
+
+  &:not([height]) {
+    height: 1em;
+  }
+}
+
 // Spinner/loader by Temani Afif, modified - css-loaders.com
 .loader > div {
   width: 2.5em;
@@ -13,6 +37,7 @@
   border-radius: 50%;
   animation: l1 1s infinite;
 }
+
 @keyframes l1 {to{transform: rotate(.5turn)}}
 
 img {
@@ -23,13 +48,15 @@ img {
   }
 }
 
-svg[data-i] {
-  opacity: 0;
-  transition: opacity .5s ease;
-}
+svg {
+  &[data-i] {
+    opacity: 0;
+    transition: opacity .5s ease;
+  }
 
-svg.loaded {
-  opacity: 1;
+  &.loaded {
+    opacity: 1;
+  }
 }
 
 ul {
