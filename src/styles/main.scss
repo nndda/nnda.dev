@@ -318,12 +318,15 @@ ul.cta-container {
   & .name-cont {
     position: relative;
 
-    & > svg {
+    & > img {
       position: absolute;
       top: -2em;
       left: -13em;
       height: 15em;
-      opacity: .25;
+
+      &:not(.not-loaded) {
+        opacity: .25;
+      }
     }
   }
 }
