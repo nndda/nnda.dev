@@ -1,6 +1,6 @@
 console.log("Updating illustrations data...");
 
-import illustHomeDataPromise from "../../data/illustrations/home";
+import illustHomeDataPromise from "@/data/illustrations/home";
 
 import { FS, Path } from "@dev/util";
 import { join } from "path";
@@ -8,7 +8,7 @@ import { join } from "path";
 const illustPaths = ( await illustHomeDataPromise ).illustrations.reduce((prev, gall) => {
   return [
     ... prev,
-    ... gall.items.map(illust => Path.abs(join("./src/", illust.src))),
+    ... gall[__ITEMS__].map(illust => Path.abs(join("./src/", illust[__SRC__]))),
   ];
 }, [] as string[]);
 

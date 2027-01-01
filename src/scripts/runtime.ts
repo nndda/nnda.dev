@@ -105,7 +105,7 @@ export function initAnim(
   cb?: () => void,
 ) {
   const
-    animEls = element.querySelectorAll(".anim:not(" + _CSS[".on"] + ")")
+    animEls = element.querySelectorAll(_CSS[".anim"] + ":not(" + _CSS[".on"] + ")")
   ;
 
   function animCb(): void {
