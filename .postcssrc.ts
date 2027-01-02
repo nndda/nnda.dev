@@ -2,7 +2,7 @@ import type { Plugin } from "postcss";
 import type { Config } from "postcss-load-config";
 import autoprefixer from "autoprefixer";
 import cssnano from "cssnano";
-import cssnanoAdvanced from "cssnano/presets/advanced";
+// import cssnanoAdvanced from "cssnano/presets/advanced";
 import selectorparser from "postcss-selector-parser";
 import cssclasses from "./src/const/css/class.map.json";
 
@@ -32,7 +32,7 @@ export default {
       })(),
 
       autoprefixer(),
-      cssnano({preset: cssnanoAdvanced}),
+      cssnano(),
 
     ] : [] ),
   ],
